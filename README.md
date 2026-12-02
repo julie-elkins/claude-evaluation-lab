@@ -43,6 +43,22 @@ learner-facing lessons, all eight runnable labs, diagrams, and module practice
 checks in one reading path. You should not need to move between lesson folders
 to follow the course.
 
+## 🔎 Search before authoring
+
+A **searchable authoring corpus** is a private or approved repository of
+previous lessons, labs, examples, rubrics, diagrams, source records, and
+trainer notes. Before creating a new lesson or lab, search the [Course Authoring
+Corpus](https://github.com/julie-elkins/course-authoring-corpus) if you have
+approved access, then search the approved organization repository or
+learning-content library.
+
+Reuse only material cleared for the intended audience. Record the original
+source, owner, revision, license, and changes, then re-check technical
+accuracy, accessibility, learner fit, and currentness. A private repository is
+still external storage; do not move unpublished exam content, private learner
+records, credentials, private prompts, or confidential material into a public
+repository.
+
 ## Feedback
 
 If you use the course or a lab, use the public
