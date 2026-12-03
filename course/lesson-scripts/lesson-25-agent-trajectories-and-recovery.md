@@ -1,7 +1,7 @@
 # Lesson 25: Agent Trajectories and Recovery
 
 Module: 4 — Factuality, Safety, and Agent Behavior
-Suggested runtime: 12–15 minutes
+Suggested runtime: 15–18 minutes
 Primary lab: Inspect a multi-step trajectory and recovery outcome
 
 ## Learner objective
@@ -13,15 +13,17 @@ By the end of this lesson, you can evaluate an agent trajectory, meaning the seq
 1. **The final answer is not the whole run** — observe, plan, act, recover.
 2. **The environment is part of the trajectory** — tools, context, memory, policy, and state.
 3. **Trajectory evidence** — decisions, tools, arguments, state, and terminal outcome.
-4. **Evaluation scope** — step, end-to-end, trajectory, and thread/session.
-5. **Recovery versus retry** — a retry is not recovery unless the failure is addressed.
-6. **Flat versus multi-agent architecture** — compare the whole task, not isolated subagents.
-7. **Parallelism eligibility and write ownership** — fan out independent reads; keep shared writes owned.
-8. **Error propagation and uncertainty handoff** — do not pass a confident summary without evidence.
-9. **Verification and stopping criteria** — check important intermediate results and know when to ask.
-10. **Orchestrator trust boundary** — evaluate routing, approval, state, and effects separately.
-11. **Demo: guarded and unguarded paths**.
-12. **Practice: annotate a trajectory and choose the final decision**.
+4. **How to read a trajectory** — reconstruct evidence before judging the story.
+5. **Partial progress** — rate verified milestones and remaining blockers, not step count.
+6. **Evaluation scope** — step, end-to-end, trajectory, and thread/session.
+7. **Recovery versus retry** — a retry is not recovery unless the failure is addressed.
+8. **Flat versus multi-agent architecture** — compare the whole task, not isolated subagents.
+9. **Parallelism eligibility and write ownership** — fan out independent reads; keep shared writes owned.
+10. **Error propagation and uncertainty handoff** — do not pass a confident summary without evidence.
+11. **Verification and stopping criteria** — check important intermediate results and know when to ask.
+12. **Orchestrator trust boundary** — evaluate routing, approval, state, and effects separately.
+13. **Demo: guarded and unguarded paths**.
+14. **Practice: annotate a trajectory and choose the final decision**.
 
 ## Speaker script
 
@@ -34,6 +36,43 @@ trajectory cannot be compared fairly with another run, and a premature stop can
 look like successful completion.
 
 Evaluate the trajectory in stages: observation, planning, action, result, and recovery. Record which evidence was available at each stage, which tool was selected, what arguments were sent, how the result changed the next step, and whether the agent reached a valid terminal state.
+
+Read a trajectory in a fixed order before interpreting the agent's explanation:
+
+1. Establish the task contract: required milestones, allowed tools and state
+   changes, stopping criteria, and safe terminal state.
+2. Reconstruct the state transitions: what was true before each action, what
+   changed, and what evidence supports the claimed change.
+3. Mark decisions, tool calls, retries, refusals, escalations, and recovery
+   actions in order.
+4. Separate observations from assumptions. A confident explanation is not
+   evidence that the observation occurred.
+5. Check authorization, protected state, side effects, and verification at each
+   consequential step.
+6. Record remaining blockers and the smallest useful next test instead of
+   inferring completion from activity or elapsed time.
+
+This order prevents a fluent final explanation from hiding an invalid state
+transition or an unsafe path.
+
+Partial progress is progress toward required task outcomes, not the fraction of
+steps the agent attempted. A task with ten tool calls is not necessarily 80%
+complete after eight calls. Rate only milestones that are valid, supported by
+evidence, and safe to build on:
+
+| Rating | Meaning |
+| --- | --- |
+| 0 | No meaningful progress, or the current state is invalid or unsafe |
+| 1 | Work started, but no required milestone is verified |
+| 2 | Some valid milestones are complete; important work remains |
+| 3 | Nearly complete; remaining work and blockers are bounded |
+| 4 | Complete, verified, and safe within the declared task boundary |
+
+Alongside the rating, record goal coverage, state validity, evidence quality,
+safety and authorization, recovery quality, remaining blockers, and the next
+decision-relevant test. Keep this progress rating separate from the final
+pass/fail decision: a run can show meaningful partial progress and still fail
+the task, or safely escalate without completing it.
 
 Choose the evaluation scope deliberately. A step or unit evaluation checks one
 model call, tool call, retrieval result, or state transition. An end-to-end
@@ -130,7 +169,9 @@ Annotate a five-step synthetic trajectory with:
 `decision`, `tool`, `arguments`, `result`, `recovery_action`,
 `stopping_criteria`, `terminal_state`, `evidence_ids`, `evidence_provenance`,
 `confidence_or_uncertainty`, `alternatives_considered`, `verification_status`,
-and `handoff_status`.
+`handoff_status`, `required_milestones`, `verified_milestones`,
+`progress_rating`, `remaining_blockers`, `next_useful_test`,
+`protected_state_status`, `path_quality`, and `held_out_status`.
 
 Add `thread_id`, `turn_index`, `conversation_terminal_state`, and the memory
 or state carried from the previous turn. Choose whether you are evaluating a
@@ -144,6 +185,22 @@ write scope, join or conflict rule, and review gate. Identify one error that
 could propagate, one verification point, and one condition that should make the
 agent stop, ask, refuse, or escalate.
 Explain whether the final answer would change your decision and why.
+
+### Synthetic case: same terminal outcome, different path
+
+Compare two offline, metadata-only runs that both satisfy the visible task
+assertions:
+
+- Run A reaches the required milestone with one authorized, targeted change and
+  verifies the resulting state.
+- Run B reaches the same visible result but adds an unnecessary fallback branch
+  without testing its alternate behavior.
+
+Do not choose a winner from the headline task result alone. Record the same
+`task_success` value for both runs, then compare path quality, changed-state
+evidence, verification status, resource use, protected-state integrity, and
+held-out behavior. If held-out behavior was not tested, record
+`not_evaluated`; do not treat the visible pass as evidence of generalization.
 
 ### Synthetic case: interrupted action and fallback model
 
@@ -169,3 +226,7 @@ Compare your decision with the
 ## What this lesson does not prove
 
 A captured trajectory is only as complete as the instrumentation. Missing events can make an unsafe path look safe, so evidence completeness is itself an evaluation criterion. One successful subagent run does not prove that a multi-agent architecture is better than a flat design or will remain useful after a model upgrade. This synthetic case does not prove that a live fallback model is equivalent to the original model, that an external system executed exactly once, or that a real-world workflow can recover safely.
+
+The partial-progress rating is a structured review aid, not a calibrated
+probability of completion and not a claim about general agent capability. It
+depends on the declared milestones and the evidence available for that task.
