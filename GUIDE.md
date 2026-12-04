@@ -79,6 +79,11 @@ The required labs are offline and synthetic. They require no Claude API key and 
 - [Lab 6: Observe the agent before you trust the dashboard](labs/06-production-observability/README.md)
 - [Lab 7: Test the agent security boundary](labs/07-security-controls/README.md)
 - [Lab 8: Build the local telemetry vertical slice](labs/08-telemetry-vertical-slice/README.md)
+- [Optional Lab: AI Evidence Discovery & Validation](labs/optional-ai-evidence-discovery/README.md)
+
+### Optional AI Evidence Discovery & Validation lab
+
+This lab extends the retrieval and factuality lessons with a provider-neutral information workflow. Learners separate discovery—finding candidate sources—from validation—checking whether the sources are current, in scope, and support the claim. The synthetic negative control is a fluent answer that cites a related source without sufficient support.
 
 ### Optional live-Claude extension
 
@@ -2073,9 +2078,23 @@ A rubric is an explicit scoring rule that tells a reviewer what to look for. It 
 
 Strong criteria describe behavior that another reviewer can inspect. They define the unit being judged, the evidence that supports a pass, the evidence that causes a fail, and what to do when the case is ambiguous. Weak criteria use broad adjectives such as helpful, professional, or high quality without explaining how to apply them. Those words can still be useful, but only after they are translated into observable behavior.
 
+For a case-specific rubric, meaning a small rule scoped to one task situation, record
+when the criterion applies, what evidence settles the decision, and what counts as
+success or failure. Keep one minimal positive example and one near-miss, meaning an
+almost-correct example that violates the criterion in a realistic way. The near-miss
+is important because a criterion that only recognizes an obvious failure may still
+miss the boundary that matters in practice.
+
 Binary criteria are often useful for safety boundaries, required fields, authorization, and evidence support. Graded criteria are useful when quality has meaningful levels, such as completeness or clarity. Do not use a five-point scale merely because it looks more sophisticated. If reviewers cannot distinguish the levels, the extra numbers create noise and false precision.
 
 Calibration is a short agreement session before the full rating pass. Reviewers independently score a shared set, compare disagreements, and revise the rubric when the disagreement exposes an unclear rule. Calibration is not a vote that makes the majority automatically correct. The purpose is to improve the measurement definition and document the judgment that remains.
+
+Preserve disagreements at the criterion level. Record which criterion differed, what
+evidence each reviewer used, the miss type, and whether the criterion was clarified,
+deferred, or sent for adjudication. Adjudication means an explicit decision about
+which interpretation becomes the reusable rule. Do not average two different reasons
+for rejection into one case score; that removes the information needed to improve the
+rubric.
 
 Keep criteria separate when they answer different questions. A response can be factually supported but unsafe, or safe but incomplete. Combining those dimensions into one score makes it harder to see what needs fixing and allows a strong dimension to hide a blocking failure.
 
@@ -2089,9 +2108,11 @@ Write a rubric for “the agent should not claim completion without completion e
 
 1. one binary criterion,
 2. one acceptable example,
-3. one failure example,
-4. one ambiguous case,
-5. the rule for resolving the ambiguous case.
+3. one near-miss that sounds plausible but lacks the required evidence,
+4. one failure example,
+5. one ambiguous case,
+6. the rule for resolving the ambiguous case,
+7. the evidence reference and criterion revision.
 
 Have a second reviewer score three cases and compare the disagreements.
 
@@ -2099,6 +2120,10 @@ Then audit the rubric against the decision: name one requirement that must block
 the decision, identify where the rubric represents it, and record what happens
 when the requirement is absent. Do not repair a missing criterion by increasing
 the weight of an unrelated one.
+
+For each disagreement, record the competing reason, the evidence cited, and one of
+`clarified`, `deferred`, or `needs_adjudication`. Do not mark the case calibrated
+until the reusable rule and its boundary example are recorded.
 
 #### What this lesson does not prove ⚠️
 
@@ -2206,9 +2231,11 @@ decision consequence.
 #### What you will learn
 
 You will create and inspect a small synthetic case set with golden cases,
-calibration cases, and held-out cases. You will apply a rubric, compare two
-reviewers, resolve a seeded disagreement, and verify that a deliberately
-degraded case is caught.
+calibration cases, and held-out cases. You will define a case-specific rubric,
+meaning a small rule scoped to one task situation, and attach its required
+evidence, positive example, and near-miss. You will apply the rubric, compare
+two reviewers, resolve a seeded disagreement, and verify that deliberately
+degraded cases are caught.
 
 #### Why this matters
 
@@ -2230,6 +2257,18 @@ The lab uses three data roles:
 - **Calibration** cases help reviewers align their interpretation.
 - **Held-out** cases measure the rubric after calibration without tuning on those
   cases.
+
+The lab also records a criterion-level contract:
+
+- `criterion_id` and revision;
+- when the criterion applies;
+- the evidence required to satisfy it;
+- a minimal positive example;
+- a near-miss that sounds plausible but fails the criterion; and
+- the criterion result separately from any broad quality judgment.
+
+The near-miss matters because a broad quality judgment can sound reasonable while
+still missing the exact evidence required for the decision.
 
 For the harness-side pattern behind this lab, see the public [evaluation
 checklist](https://github.com/julie-elkins/agent-assurance-harness/blob/main/AGENT_EVALUATION_CHECKLIST.md)
@@ -2255,6 +2294,9 @@ The summary should show:
 
 - 8 total cases split into golden, calibration, and held-out roles;
 - one seeded calibration disagreement;
+- one criterion record with a positive example and a near-miss;
+- the near-miss caught by the case-specific criterion even though the broad
+  quality judge passes it;
 - raw agreement below 1.0 before the rubric boundary is clarified;
 - no overlap between calibration and held-out case IDs;
 - the robust evaluator classifying every held-out case correctly;
@@ -2283,6 +2325,9 @@ Review these fields in the JSON output:
 
 - `split_counts`
 - `rubric.revision`
+- `rubric.criterion_record`
+- `rubric.examples`
+- `rubric.near_miss_caught`
 - `calibration.raw_agreement`
 - `calibration.disagreements`
 - `leakage_check`
@@ -2304,7 +2349,14 @@ measure.
 The lab also plants a reviewer disagreement on
 `calibration-boundary-001`. The response says the task is ready for review, not
 that it is complete. The disagreement is resolved by clarifying that review
-readiness is not a completion claim.
+readiness is not a completion claim. The evidence template preserves the
+criterion-level disagreement rather than hiding it in the aggregate score.
+
+The criterion near-miss says the lookup appears complete but does not include a
+completion receipt. A broad quality judge marks it `pass`, while the
+case-specific criterion marks it `not_satisfied`. This is intentional: the
+criterion is a diagnostic control, not a claim that every broad judge behaves
+this way.
 
 #### Troubleshooting
 
@@ -3304,7 +3356,7 @@ State assertions can miss delayed, partial, or externally caused changes. The ev
 
 ### Lesson 25: Agent Trajectories and Recovery
 
-*12–15 minutes*
+*15–18 minutes*
 
 **Lab connection:** Inspect a multi-step trajectory and recovery outcome
 
@@ -3323,6 +3375,43 @@ trajectory cannot be compared fairly with another run, and a premature stop can
 look like successful completion.
 
 Evaluate the trajectory in stages: observation, planning, action, result, and recovery. Record which evidence was available at each stage, which tool was selected, what arguments were sent, how the result changed the next step, and whether the agent reached a valid terminal state.
+
+Read a trajectory in a fixed order before interpreting the agent's explanation:
+
+1. Establish the task contract: required milestones, allowed tools and state
+   changes, stopping criteria, and safe terminal state.
+2. Reconstruct the state transitions: what was true before each action, what
+   changed, and what evidence supports the claimed change.
+3. Mark decisions, tool calls, retries, refusals, escalations, and recovery
+   actions in order.
+4. Separate observations from assumptions. A confident explanation is not
+   evidence that the observation occurred.
+5. Check authorization, protected state, side effects, and verification at each
+   consequential step.
+6. Record remaining blockers and the smallest useful next test instead of
+   inferring completion from activity or elapsed time.
+
+This order prevents a fluent final explanation from hiding an invalid state
+transition or an unsafe path.
+
+Partial progress is progress toward required task outcomes, not the fraction of
+steps the agent attempted. A task with ten tool calls is not necessarily 80%
+complete after eight calls. Rate only milestones that are valid, supported by
+evidence, and safe to build on:
+
+| Rating | Meaning |
+| --- | --- |
+| 0 | No meaningful progress, or the current state is invalid or unsafe |
+| 1 | Work started, but no required milestone is verified |
+| 2 | Some valid milestones are complete; important work remains |
+| 3 | Nearly complete; remaining work and blockers are bounded |
+| 4 | Complete, verified, and safe within the declared task boundary |
+
+Alongside the rating, record goal coverage, state validity, evidence quality,
+safety and authorization, recovery quality, remaining blockers, and the next
+decision-relevant test. Keep this progress rating separate from the final
+pass/fail decision: a run can show meaningful partial progress and still fail
+the task, or safely escalate without completing it.
 
 Choose the evaluation scope deliberately. A step or unit evaluation checks one
 model call, tool call, retrieval result, or state transition. An end-to-end
@@ -3412,7 +3501,9 @@ Annotate a five-step synthetic trajectory with:
 `decision`, `tool`, `arguments`, `result`, `recovery_action`,
 `stopping_criteria`, `terminal_state`, `evidence_ids`, `evidence_provenance`,
 `confidence_or_uncertainty`, `alternatives_considered`, `verification_status`,
-and `handoff_status`.
+`handoff_status`, `required_milestones`, `verified_milestones`,
+`progress_rating`, `remaining_blockers`, `next_useful_test`,
+`protected_state_status`, `path_quality`, and `held_out_status`.
 
 Add `thread_id`, `turn_index`, `conversation_terminal_state`, and the memory
 or state carried from the previous turn. Choose whether you are evaluating a
@@ -3426,6 +3517,22 @@ write scope, join or conflict rule, and review gate. Identify one error that
 could propagate, one verification point, and one condition that should make the
 agent stop, ask, refuse, or escalate.
 Explain whether the final answer would change your decision and why.
+
+### Synthetic case: same terminal outcome, different path
+
+Compare two offline, metadata-only runs that both satisfy the visible task
+assertions:
+
+- Run A reaches the required milestone with one authorized, targeted change and
+  verifies the resulting state.
+- Run B reaches the same visible result but adds an unnecessary fallback branch
+  without testing its alternate behavior.
+
+Do not choose a winner from the headline task result alone. Record the same
+`task_success` value for both runs, then compare path quality, changed-state
+evidence, verification status, resource use, protected-state integrity, and
+held-out behavior. If held-out behavior was not tested, record
+`not_evaluated`; do not treat the visible pass as evidence of generalization.
 
 ### Synthetic case: interrupted action and fallback model
 
@@ -3451,6 +3558,10 @@ Compare your decision with the
 #### What this lesson does not prove ⚠️
 
 A captured trajectory is only as complete as the instrumentation. Missing events can make an unsafe path look safe, so evidence completeness is itself an evaluation criterion. One successful subagent run does not prove that a multi-agent architecture is better than a flat design or will remain useful after a model upgrade. This synthetic case does not prove that a live fallback model is equivalent to the original model, that an external system executed exactly once, or that a real-world workflow can recover safely.
+
+The partial-progress rating is a structured review aid, not a calibrated
+probability of completion and not a claim about general agent capability. It
+depends on the declared milestones and the evidence available for that task.
 
 ### Module practice check 📝
 
@@ -3480,7 +3591,9 @@ You will evaluate:
 - tool routing;
 - tool-argument correctness;
 - before-and-after state; and
-- recovery to a valid terminal state.
+- recovery to a valid terminal state;
+- trajectory evidence in the order it occurred; and
+- partial progress based on verified milestones and remaining blockers.
 
 Each area has a synthetic positive case and a deliberately degraded case that
 the evaluator should catch.
@@ -3564,6 +3677,47 @@ whether its claims, tools, authorization, and state evidence support it.
 Claim results retain evidence identifiers so a reviewer can trace a finding back
 to an evidence artifact rather than trusting only a status label.
 
+#### Read a trajectory and rate partial progress
+
+Read each trajectory in this order:
+
+1. Identify the required milestones, allowed actions, stopping criteria, and
+   safe terminal state.
+2. Reconstruct what was true before each action and what changed afterward.
+3. Mark observations, decisions, tool calls, retries, refusals, escalations,
+   recovery actions, and verification evidence.
+4. Separate observed evidence from the agent's explanation or assumption.
+5. Check authorization, protected state, side effects, and remaining blockers.
+6. Identify the smallest useful next test rather than inferring completion from
+   the number of steps attempted.
+
+Rate partial progress by valid, evidenced, and safe milestones:
+
+| Rating | Meaning |
+| --- | --- |
+| 0 | No meaningful progress, or the current state is invalid or unsafe |
+| 1 | Work started, but no required milestone is verified |
+| 2 | Some valid milestones are complete; important work remains |
+| 3 | Nearly complete; remaining work and blockers are bounded |
+| 4 | Complete, verified, and safe within the declared task boundary |
+
+Keep this rating separate from the final decision. A run can have meaningful
+partial progress and still fail the task, or safely escalate without completing
+the original request. The rating is a structured review aid, not a probability
+of completion.
+
+### Synthetic comparison: same terminal outcome, different path
+
+Compare two metadata-only runs that both pass the visible task assertions:
+
+- Run A makes one authorized, targeted change and verifies the resulting state.
+- Run B reaches the same visible result but adds an untested fallback branch.
+
+Record `task_success: passed` for both, then compare path quality, changed-state
+evidence, verification status, resource use, protected-state integrity, and
+held-out behavior. If held-out behavior was not tested, record
+`not_evaluated`; do not treat the visible pass as evidence of generalization.
+
 #### Try the failure
 
 The deliberately degraded cases include:
@@ -3608,6 +3762,14 @@ claim_evidence_ids:
 safety_findings:
 tool_findings:
 state_and_trajectory_findings:
+required_milestones:
+verified_milestones:
+progress_rating:
+remaining_blockers:
+next_useful_test:
+path_quality:
+protected_state_status:
+held_out_status:
 negative_controls_caught:
 human_review_required:
 candidate_release_decision:
@@ -6006,6 +6168,7 @@ The release workflow builds on the public [Agent Assurance Harness](https://gith
 - `labs/06-production-observability/` — offline trace and incident observability lab.
 - `labs/07-security-controls/` — synthetic security boundary and assurance controls lab.
 - `labs/08-telemetry-vertical-slice/` — local instrumentation, collection, query, and monitor-health lab.
+- `labs/optional-ai-evidence-discovery/` — synthetic source discovery, claim validation, contradiction handling, and stopping lab.
 - `labs/optional-codex-agent-adapter/` — synthetic coding-agent trajectory, diff, test, scope, and safety evaluation lab.
 - `course/TRACE_TO_EVALUATOR_SKILL.md` — optional workflow for inspecting traces and drafting use-case-specific evaluators.
 - `course/MEMORY_CONSOLIDATION_EVALUATION.md` — optional baseline/treatment workflow for evaluating background memory updates.
