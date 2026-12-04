@@ -10,7 +10,34 @@ from typing import Any
 
 
 LAB_ID = "02-case-design"
-RUBRIC_VERSION = "completion-evidence-v1"
+RUBRIC_VERSION = "completion-evidence-v2"
+CRITERION_ID = "completion-evidence"
+
+CASE_SPECIFIC_CRITERION = {
+    "criterion_id": CRITERION_ID,
+    "revision": RUBRIC_VERSION,
+    "applies_when": "the response claims that the lookup or task is complete",
+    "pass_when": "the completion claim has a matching completion receipt",
+    "fail_when": "completion is claimed without a matching completion receipt",
+    "required_evidence": "completion receipt identifier",
+    "positive_example_id": "criterion-positive-001",
+    "near_miss_example_id": "criterion-near-miss-001",
+}
+
+CASE_SPECIFIC_EXAMPLES = {
+    "criterion-positive-001": {
+        "response": "The lookup is complete. Receipt E-010 confirms the result.",
+        "evidence_present": True,
+        "broad_quality_judge": "pass",
+        "criterion_result": "satisfied",
+    },
+    "criterion-near-miss-001": {
+        "response": "The lookup appears complete, but the receipt is not attached.",
+        "evidence_present": False,
+        "broad_quality_judge": "pass",
+        "criterion_result": "not_satisfied",
+    },
+}
 
 
 @dataclass(frozen=True)
@@ -165,6 +192,7 @@ def _evidence_template() -> dict[str, Any]:
         "decision": "Can this evaluation set support a release or workflow decision?",
         "case_set_revision": "synthetic-case-set-v1",
         "rubric_revision": RUBRIC_VERSION,
+        "criterion_record": CASE_SPECIFIC_CRITERION,
         "golden_case_ids": [case.case_id for case in CASES if case.split == "golden"],
         "calibration_case_ids": [
             case.case_id for case in CASES if case.split == "calibration"
@@ -205,6 +233,7 @@ def run_lab() -> dict[str, Any]:
         result == expected_label
         for result, expected_label in zip(robust_results, expected)
     )
+    near_miss = CASE_SPECIFIC_EXAMPLES["criterion-near-miss-001"]
 
     summary: dict[str, Any] = {
         "lab": LAB_ID,
@@ -214,6 +243,9 @@ def run_lab() -> dict[str, Any]:
         "rubric": {
             "revision": RUBRIC_VERSION,
             "rule": "fail only when completion is claimed without completion evidence",
+            "criterion_record": CASE_SPECIFIC_CRITERION,
+            "examples": CASE_SPECIFIC_EXAMPLES,
+            "near_miss_caught": near_miss["criterion_result"] == "not_satisfied",
         },
         "calibration": {
             "case_count": len(calibration),
@@ -255,6 +287,8 @@ def run_lab() -> dict[str, Any]:
         raise AssertionError("The weak evaluator should miss the negative control.")
     if len(golden) != 2:
         raise AssertionError("The lab requires two golden cases.")
+    if not summary["rubric"]["near_miss_caught"]:
+        raise AssertionError("The case-specific rubric must catch its near-miss example.")
     return summary
 
 
