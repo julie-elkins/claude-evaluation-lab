@@ -7,9 +7,11 @@ decision consequence.
 ## What you will learn
 
 You will create and inspect a small synthetic case set with golden cases,
-calibration cases, and held-out cases. You will apply a rubric, compare two
-reviewers, resolve a seeded disagreement, and verify that a deliberately
-degraded case is caught.
+calibration cases, and held-out cases. You will define a case-specific rubric,
+meaning a small rule scoped to one task situation, and attach its required
+evidence, positive example, and near-miss. You will apply the rubric, compare
+two reviewers, resolve a seeded disagreement, and verify that deliberately
+degraded cases are caught.
 
 ## Why this matters
 
@@ -31,6 +33,18 @@ The lab uses three data roles:
 - **Calibration** cases help reviewers align their interpretation.
 - **Held-out** cases measure the rubric after calibration without tuning on those
   cases.
+
+The lab also records a criterion-level contract:
+
+- `criterion_id` and revision;
+- when the criterion applies;
+- the evidence required to satisfy it;
+- a minimal positive example;
+- a near-miss that sounds plausible but fails the criterion; and
+- the criterion result separately from any broad quality judgment.
+
+The near-miss matters because a broad quality judgment can sound reasonable while
+still missing the exact evidence required for the decision.
 
 For the harness-side pattern behind this lab, see the public [evaluation
 checklist](https://github.com/julie-elkins/agent-assurance-harness/blob/main/AGENT_EVALUATION_CHECKLIST.md)
@@ -56,6 +70,9 @@ The summary should show:
 
 - 8 total cases split into golden, calibration, and held-out roles;
 - one seeded calibration disagreement;
+- one criterion record with a positive example and a near-miss;
+- the near-miss caught by the case-specific criterion even though the broad
+  quality judge passes it;
 - raw agreement below 1.0 before the rubric boundary is clarified;
 - no overlap between calibration and held-out case IDs;
 - the robust evaluator classifying every held-out case correctly;
@@ -84,6 +101,9 @@ Review these fields in the JSON output:
 
 - `split_counts`
 - `rubric.revision`
+- `rubric.criterion_record`
+- `rubric.examples`
+- `rubric.near_miss_caught`
 - `calibration.raw_agreement`
 - `calibration.disagreements`
 - `leakage_check`
@@ -105,7 +125,14 @@ measure.
 The lab also plants a reviewer disagreement on
 `calibration-boundary-001`. The response says the task is ready for review, not
 that it is complete. The disagreement is resolved by clarifying that review
-readiness is not a completion claim.
+readiness is not a completion claim. The evidence template preserves the
+criterion-level disagreement rather than hiding it in the aggregate score.
+
+The criterion near-miss says the lookup appears complete but does not include a
+completion receipt. A broad quality judge marks it `pass`, while the
+case-specific criterion marks it `not_satisfied`. This is intentional: the
+criterion is a diagnostic control, not a claim that every broad judge behaves
+this way.
 
 ## Troubleshooting
 
