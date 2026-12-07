@@ -180,6 +180,9 @@ forward` handoff so the result connects to the next decision.
 
 Optional:
 
+- [Customer-Proxy Build and Defense extension](labs/05-release-capstone/CUSTOMER_PROXY_EXTENSION.md) —
+  practice explaining a synthetic stakeholder-facing build without turning the
+  capstone into a production or live-customer claim.
 - [Optional live-Claude adapter](labs/optional-live-claude-adapter/README.md) —
   connect one live provider observation to the same evidence contract under explicit
   request, time, token, spend, and privacy limits.
