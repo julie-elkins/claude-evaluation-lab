@@ -11,6 +11,11 @@ as its evaluation engine. The course repository is the learner-facing layer: it
 explains the decisions, provides the lab path, and links each lesson to a
 working example.
 
+Learners can use the [research note template](docs/templates/research-note-template.md)
+to record a lab question, baseline, controls, result, limitations, and next
+step. The template is a learning aid, not evidence of live production quality
+or mastery by itself.
+
 ## What you will build
 
 You will build an evaluation workflow that can distinguish:
