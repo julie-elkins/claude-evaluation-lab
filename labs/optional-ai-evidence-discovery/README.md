@@ -106,3 +106,27 @@ production system, or the quality of a real decision.
 Add one source whose scope is correct but whose revision is unknown. Require the
 learner to return `not_evaluated` instead of `supported`, and add the case to a
 separate local fixture without changing the original synthetic baseline.
+
+## Source to learning artifact
+
+After the evidence record is complete, use the
+[paper-to-learning-artifact template](../../docs/templates/paper-to-learning-artifact-template.md)
+to design one small learner activity from a reviewed source. This is a
+source-to-lesson transformation, not automatic course generation.
+
+The learner should record:
+
+- the audience, prerequisites, decision, and measurable objective;
+- the source, revision, scope, provenance, and claims selected;
+- one figure, equation, parameter, or data representation to inspect;
+- what to try, observe, explain, and verify;
+- one question that checks understanding rather than source recall;
+- an equivalent text or static path for learners who cannot use the
+  interactive representation;
+- a related-but-insufficient or polished-but-unsupported negative control; and
+- what remains unverified and requires human review.
+
+The source can provide evidence and a useful representation. It does not
+automatically provide the learner's reasoning, a complete lesson, or proof of
+mastery. Keep the first activity public, synthetic where needed, and small
+enough for another trainer to review.

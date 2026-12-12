@@ -11,6 +11,12 @@ as its evaluation engine. The course repository is the learner-facing layer: it
 explains the decisions, provides the lab path, and links each lesson to a
 working example.
 
+The [paper-to-learning-artifact template](docs/templates/paper-to-learning-artifact-template.md)
+helps trainers turn a reviewed public source into a bounded activity with a
+clear objective, provenance (where the source came from), learner evidence,
+accessibility path, negative control, and limitation. It keeps the learner's
+interpretation and the human review decision visible.
+
 Learners can use the [research note template](docs/templates/research-note-template.md)
 to record a lab question, baseline, controls, result, limitations, and next
 step. The template is a learning aid, not evidence of live production quality
