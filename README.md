@@ -17,6 +17,11 @@ clear objective, provenance (where the source came from), learner evidence,
 accessibility path, negative control, and limitation. It keeps the learner's
 interpretation and the human review decision visible.
 
+Learners can use the [research note template](docs/templates/research-note-template.md)
+to record a lab question, baseline, controls, result, limitations, and next
+step. The template is a learning aid, not evidence of live production quality
+or mastery by itself.
+
 ## What you will build
 
 You will build an evaluation workflow that can distinguish:
@@ -186,6 +191,9 @@ forward` handoff so the result connects to the next decision.
 
 Optional:
 
+- [Customer-Proxy Build and Defense extension](labs/05-release-capstone/CUSTOMER_PROXY_EXTENSION.md) —
+  practice explaining a synthetic stakeholder-facing build without turning the
+  capstone into a production or live-customer claim.
 - [Optional live-Claude adapter](labs/optional-live-claude-adapter/README.md) —
   connect one live provider observation to the same evidence contract under explicit
   request, time, token, spend, and privacy limits.
