@@ -200,6 +200,10 @@ Optional:
 - [Optional Codex coding-agent evaluation](labs/optional-codex-agent-adapter/README.md) —
   evaluate repository scope, commands, tests, patch evidence, safety, and
   human review without requiring live Codex access.
+- [Optional Harness Change Audit](labs/optional-harness-change-audit/README.md) —
+  compare a simplified harness with an unchanged control using task outcome,
+  repeated runs, cost, latency, retries, negative controls, and unintended
+  changes.
 - [Optional RAG failure-decomposition lab](labs/optional-rag-failure-decomposition/README.md) —
   separate retrieval, context, grounding, citation, and generation failures using
   deterministic synthetic documents.
