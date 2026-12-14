@@ -50,6 +50,9 @@ Do not add deterministic checks simply to make the dashboard greener. A check is
 - Run `labs/01-semantic-outcomes/run_lab.py`.
 - Point out that both paths can transport successfully while their semantic outcomes differ.
 - Inspect the structured summary and identify which fields are hard evidence.
+- Open the [Agent Reliability Field Lab](../AGENT_RELIABILITY_FIELD_LAB.md)
+  and classify one allowed action with a wrong tool result. The control can be
+  correct while the task outcome is still failed.
 - Recording boundary: do not imply that deterministic checks cover quality, factuality, or helpfulness by themselves.
 
 ## Learner practice
