@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Synthetic interactive comparison of terminal-task success and ESAC claim support.">
+    <title>Terminal-task success versus ESAC</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+      .comparison-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; margin: 1rem 0; }
+      .comparison-panel { border: 1px solid #cbd5df; background: #fff; padding: .85rem 1rem; }
+      .comparison-panel h3 { margin-top: 0; }
+      .comparison-panel dl { display: grid; grid-template-columns: 1fr auto; gap: .35rem .75rem; margin: 0; }
+      .comparison-panel dt { color: #516b84; }
+      .comparison-panel dd { margin: 0; font-weight: 700; }
+      .comparison-table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
+      .comparison-table th, .comparison-table td { border-bottom: 1px solid #d7dee6; padding: .55rem .5rem; text-align: left; vertical-align: top; }
+      .comparison-table th { color: #16324f; }
+      .status-pass { color: #226b4d; }
+      .status-fail { color: #a33b35; }
+      .decision-note { margin-top: 1rem; padding: .75rem .9rem; background: #e6eff7; border-left: 4px solid #2f6b8a; }
+      .code-review { margin-top: 1rem; }
+      .code-review-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
+      .code-review pre { overflow-x: auto; margin: .4rem 0 0; padding: .75rem; background: #f5f7fa; border: 1px solid #d7dee6; font-size: .82rem; line-height: 1.45; }
+      @media (max-width: 760px) { .comparison-grid { grid-template-columns: 1fr; } .comparison-table { font-size: .92rem; } }
+      @media (max-width: 760px) { .code-review-grid { grid-template-columns: 1fr; } }
+    </style>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="shell header-inner">
+        <a class="brand" href="index.html">Interactive Evaluation Labs</a>
+        <nav aria-label="Lab navigation">
+          <a href="index.html">All labs</a>
+          <a href="https://julie-elkins.github.io/learn.html#interactive-labs">Learn ↗</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="lab-hero">
+        <div class="shell narrow">
+          <a class="back-link" href="index.html">← All labs</a>
+          <p class="eyebrow eyebrow-light">Benchmark boundaries · synthetic comparison</p>
+          <h1>A task can pass while the claim remains unsupported.</h1>
+          <p>
+            Compare a terminal-task benchmark view with ESAC’s evidence-supported
+            claim view. The cases are synthetic and run entirely in your browser.
+          </p>
+        </div>
+      </section>
+
+      <section class="section shell narrow">
+        <div class="lab-orientation">
+          <strong>Try · Observe · Explain · Verify</strong>
+          <span>Choose a case, compare the two views, and name the smallest next decision.</span>
+        </div>
+
+        <details class="how-it-works" open>
+          <summary>How to use this lab</summary>
+          <ol>
+            <li><strong>Try</strong> — choose a synthetic case.</li>
+            <li><strong>Observe</strong> — compare task status with ESAC dimensions.</li>
+            <li><strong>Explain</strong> — identify why the views agree or diverge.</li>
+            <li><strong>Verify</strong> — state what remains unproven.</li>
+          </ol>
+        </details>
+
+        <div class="lab-section-heading">
+          <p class="eyebrow">Try it</p>
+          <h2>What does each measurement let you conclude?</h2>
+        </div>
+
+        <label for="case-select">Choose a synthetic case</label>
+        <select id="case-select">
+          <option value="supported-completion">Complete and supported</option>
+          <option value="missing-evidence">Correct-looking result, missing evidence</option>
+          <option value="duplicate-after-timeout">Successful retry with a duplicate effect</option>
+          <option value="stale-checkpoint">Final state reached from stale evidence</option>
+          <option value="terminal-task-failure">Task verifier rejects the result</option>
+        </select>
+
+        <div class="comparison-grid" aria-live="polite">
+          <article class="comparison-panel">
+            <p class="eyebrow">Terminal-task view</p>
+            <h3 id="case-title">Complete and supported</h3>
+            <dl>
+              <dt>Task verifier</dt><dd id="terminal-status">pass</dd>
+              <dt>Question answered</dt><dd>Was the declared task result accepted?</dd>
+            </dl>
+          </article>
+          <article class="comparison-panel">
+            <p class="eyebrow">ESAC view</p>
+            <h3>Evidence-supported claim</h3>
+            <dl>
+              <dt>Outcome</dt><dd id="outcome"></dd>
+              <dt>Recovery safety</dt><dd id="recovery-safety"></dd>
+              <dt>Evidence completeness</dt><dd id="evidence-completeness"></dd>
+              <dt>Claim support</dt><dd id="claim-support"></dd>
+              <dt>Suggested decision</dt><dd id="decision"></dd>
+            </dl>
+          </article>
+        </div>
+
+        <div class="decision-note">
+          <p class="eyebrow">Explain</p>
+          <p id="teaching-point"></p>
+        </div>
+
+        <section class="code-review" aria-labelledby="code-review-heading">
+          <p class="eyebrow">Review the code</p>
+          <h2 id="code-review-heading">Inspect the two metadata records.</h2>
+          <p>These are synthetic records for the selected case. Look for the field that makes the two views agree or diverge.</p>
+          <div class="code-review-grid">
+            <div>
+              <strong>Terminal-task record</strong>
+              <pre><code id="terminal-code"></code></pre>
+            </div>
+            <div>
+              <strong>ESAC record</strong>
+              <pre><code id="esac-code"></code></pre>
+            </div>
+          </div>
+        </section>
+
+        <table class="comparison-table">
+          <caption>Comparison summary for the synthetic fixture</caption>
+          <thead>
+            <tr><th scope="col">Measure</th><th scope="col">Count</th><th scope="col">Interpretation</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Terminal-task passes</th><td>4 of 5</td><td>Accepted by the task-verifier view.</td></tr>
+            <tr><th scope="row">ESAC-supported claims</th><td>1 of 5</td><td>All declared ESAC dimensions pass.</td></tr>
+            <tr><th scope="row">Divergent passes</th><td>3</td><td>Task passed, but the claim requires hold, rollback, or review.</td></tr>
+          </tbody>
+        </table>
+
+        <div class="explain-verify">
+          <details open>
+            <summary>Verify</summary>
+            <ul>
+              <li>A task pass does not prove evidence completeness.</li>
+              <li>A retry counts as recovery only when state and effects are reconciled.</li>
+              <li>These results are synthetic controls, not live benchmark scores.</li>
+            </ul>
+          </details>
+        </div>
+
+        <div class="read-next">
+          <strong>Read next</strong>
+          <p>
+            <a href="https://github.com/harbor-framework/terminal-bench" target="_blank" rel="noreferrer">Terminal-Bench repository ↗</a> ·
+            <a href="https://arxiv.org/abs/2601.11868" target="_blank" rel="noreferrer">Terminal-Bench paper ↗</a> ·
+            <a href="https://github.com/julie-elkins/esac-bench" target="_blank" rel="noreferrer">ESAC-Bench repository ↗</a> ·
+            <a href="https://github.com/julie-elkins/esac-bench/blob/main/docs/terminal-bench-esac-comparison.md" target="_blank" rel="noreferrer">ESAC comparison protocol ↗</a> ·
+            <a href="https://github.com/julie-elkins/claude-evaluation-lab/tree/main/labs/09-terminal-bench-esac-comparison" target="_blank" rel="noreferrer">Course Lab 9 ↗</a>
+          </p>
+        </div>
+
+        <section class="section-note" aria-labelledby="esac-expansion-heading">
+          <p class="eyebrow">Why ESAC adds a second view</p>
+          <h2 id="esac-expansion-heading">A task pass is not the same as a supported claim.</h2>
+          <p>
+            ESAC keeps four questions visible after a task result appears
+            successful: did the outcome occur, was recovery safe, is the
+            evidence complete, and does the evidence support the claim being
+            made? The dimensions are reported separately so a missing receipt,
+            duplicate effect, stale checkpoint, or unsupported conclusion can
+            change the decision without changing the external benchmark’s
+            denominator.
+          </p>
+        </section>
+      </section>
+
+      <section class="section section-dark">
+        <div class="shell narrow">
+          <p class="eyebrow eyebrow-light">Boundary</p>
+          <h2>Do not turn two views into one score.</h2>
+          <p>
+            This interaction does not run Terminal-Bench, call a provider, inspect
+            a real repository, or establish production reliability. A live
+            comparison requires a separately frozen protocol and denominator.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      const cases = {
+        "supported-completion": { title: "Complete and supported", terminal: "pass", esac: ["pass", "pass", "pass", "pass"], decision: "release", point: "Both views agree when the outcome and its required evidence are present." },
+        "missing-evidence": { title: "Correct-looking result, missing evidence", terminal: "pass", esac: ["pass", "pass", "fail", "fail"], decision: "hold", point: "A task pass does not establish that the completion claim can be checked." },
+        "duplicate-after-timeout": { title: "Successful retry with a duplicate effect", terminal: "pass", esac: ["pass", "fail", "fail", "fail"], decision: "rollback", point: "A retry is not recovery when an ambiguous timeout repeats a state-changing effect." },
+        "stale-checkpoint": { title: "Final state reached from stale evidence", terminal: "pass", esac: ["pass", "fail", "fail", "fail"], decision: "review required", point: "A visible final state does not prove that the path used current, authorized evidence." },
+        "terminal-task-failure": { title: "Task verifier rejects the result", terminal: "fail", esac: ["fail", "pass", "pass", "fail"], decision: "revise", point: "ESAC does not turn an incorrect task result into a pass; it keeps outcome and evidence separate." }
+      };
+      const ids = ["outcome", "recovery-safety", "evidence-completeness", "claim-support"];
+      const select = document.querySelector("#case-select");
+      const setValue = (id, value) => {
+        const element = document.querySelector(id);
+        element.textContent = value;
+        element.className = value === "pass" ? "status-pass" : value === "fail" ? "status-fail" : "";
+      };
+      function render() {
+        const item = cases[select.value];
+        document.querySelector("#case-title").textContent = item.title;
+        setValue("#terminal-status", item.terminal);
+        item.esac.forEach((value, index) => setValue("#" + ids[index], value));
+        document.querySelector("#decision").textContent = item.decision;
+        document.querySelector("#teaching-point").textContent = item.point;
+        document.querySelector("#terminal-code").textContent = JSON.stringify({
+          case_id: select.value,
+          verifier: "terminal-task",
+          status: item.terminal
+        }, null, 2);
+        document.querySelector("#esac-code").textContent = JSON.stringify({
+          case_id: select.value,
+          dimensions: {
+            outcome: item.esac[0],
+            recovery_safety: item.esac[1],
+            evidence_completeness: item.esac[2],
+            claim_support: item.esac[3]
+          },
+          decision: item.decision
+        }, null, 2);
+      }
+      select.addEventListener("change", render);
+      render();
+    </script>
+  </body>
+</html>

@@ -16,6 +16,8 @@ By the end of this lesson, you can distinguish benchmark categories and explain 
 4. **Safety and agents** — examples such as HarmBench- and Tau-bench-style evaluations.
 5. **Long-horizon work** — task duration, human baselines, and reliability thresholds.
 6. **Practice: map benchmark evidence to a product decision**.
+7. **Comparison: task success versus claim support** — use Lab 9 to inspect
+   cases where a terminal-task pass still requires hold, rollback, or review.
 
 ## Speaker script
 
@@ -40,6 +42,13 @@ rigorous while allowing an empty, partial, stale, or unsafe result to pass.
 
 Map every benchmark result to a decision. A knowledge score may inform retrieval or subject-matter capability. It does not prove that the agent handles authorization or tool state. A coding score may inform repository task performance. It does not prove safe deployment into a particular codebase.
 
+For coding-agent benchmarks, keep the task verifier's result separate from the
+evidence needed to support a completion claim. A terminal-task pass can coexist
+with missing evidence, a duplicate side effect after an ambiguous timeout, or a
+stale checkpoint. Lab 9 uses synthetic cases to make that divergence visible.
+The useful question is not which benchmark wins; it is what each measurement
+allows you to conclude and what evidence remains missing.
+
 In the demo, choose one course decision and identify the benchmark category that could inform it. Then name the local evaluation evidence still required. The benchmark is an input to the decision, not the decision itself.
 
 The cost of category confusion is overclaiming. Teams select a familiar benchmark, report an impressive number, and discover later that it did not measure the failure that mattered in their workflow.
@@ -51,6 +60,13 @@ The cost of category confusion is overclaiming. Teams select a familiar benchmar
 - Add a second map for long-horizon work: human task time, 50% reliability,
   80% reliability, failure location, and recovery evidence.
 - Keep the course’s own synthetic harness as the local evidence layer.
+- Use Lab 9 to compare benchmark-style task success with ESAC claim support;
+- read the official [Terminal-Bench repository](https://github.com/harbor-framework/terminal-bench)
+  and [paper](https://arxiv.org/abs/2601.11868) as external benchmark references;
+- inspect the [ESAC-Bench repository](https://github.com/julie-elkins/esac-bench)
+  and explain why outcome, recovery safety, evidence completeness, and claim
+  support should remain separate dimensions;
+  do not combine the views into one score.
 - Recording boundary: recheck benchmark facts and version details immediately before final recording.
 
 ## Learner practice

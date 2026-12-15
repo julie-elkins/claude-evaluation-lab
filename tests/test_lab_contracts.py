@@ -223,6 +223,27 @@ class LabContractTests(unittest.TestCase):
             ]["generation_success"]
         )
 
+    def test_terminal_task_and_esac_views_remain_separate(self) -> None:
+        lab = load_lab_module(
+            "labs/09-terminal-bench-esac-comparison/run_lab.py",
+            "lab_09_terminal_bench_esac_comparison",
+        )
+
+        report = lab.run_lab()
+
+        self.assertEqual(report["case_count"], 5)
+        self.assertEqual(report["terminal_pass_count"], 4)
+        self.assertEqual(report["esac_claim_supported_count"], 1)
+        self.assertEqual(
+            report["divergent_pass_case_ids"],
+            [
+                "missing-evidence",
+                "duplicate-after-timeout",
+                "stale-checkpoint",
+            ],
+        )
+        self.assertNotIn("score", report)
+
 
 if __name__ == "__main__":
     unittest.main()

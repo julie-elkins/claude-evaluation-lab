@@ -1,7 +1,7 @@
 # Course map
 
 Start with the generated [learner guide](../GUIDE.md). It contains the
-fundamentals, all 48 learner-facing lessons, all eight runnable labs, diagrams, and
+fundamentals, all 48 learner-facing lessons, all nine runnable labs, diagrams, and
 module practice checks in one reading path. This file remains the compact
 authoring map; the lesson scripts and optional-track source remain the editable
 recording source.
@@ -194,6 +194,13 @@ held-out cases. It covers memory write/read correctness, task outcome, stale or
 contradictory state, privacy, deletion, provenance, rollback, and cost. It does
 not add a required provider-hosted lab or claim that memory improves every
 workflow.
+
+### Comparison extension — Terminal-task success versus ESAC
+
+Use [Lab 9](../labs/09-terminal-bench-esac-comparison/README.md) after
+Lessons 25–29. It compares a terminal-task benchmark view with ESAC's
+evidence-supported claim view using deterministic synthetic cases. It is an
+offline teaching control, not a live Terminal-Bench run or a provider score.
 
 ## Production pattern
 
