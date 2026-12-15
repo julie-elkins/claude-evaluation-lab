@@ -2450,6 +2450,23 @@ Separate hard gates from diagnostic signals. A hard gate is a failure that block
 
 In the harness, inspect how transport status, finding status, semantic outcome, missing evidence, retry count, and human approval are reported separately. That separation prevents a successful request from being mistaken for a successful evaluation. The control is useful because the failure remains visible even when the outer process completes normally.
 
+Keep a control result separate from the task decision. A deterministic
+authorization or policy check can answer whether an action was permitted under
+the declared rule. It cannot, by itself, answer whether the tool returned the
+right result, the task reached its required terminal state, or the evidence
+supports the decision. In the same report, record the control decision, task
+outcome, evidence status, and final decision as separate fields.
+
+Use these failure labels when a case breaks:
+
+- `control_failure` — an action was allowed or blocked incorrectly;
+- `tool_result_failure` — the tool returned an incorrect or untrusted result;
+- `task_outcome_failure` — a required milestone or terminal state was not
+  reached;
+- `evidence_failure` — required evidence was missing, stale, conflicting, or
+  not independently verifiable; and
+- `evaluator_failure` — the evaluator missed a known false pass or false fail.
+
 Do not add deterministic checks simply to make the dashboard greener. A check is useful when it measures a requirement that would change the decision. The cost of choosing the wrong check is false assurance: the system passes a precise test while the actual risk remains unmeasured.
 
 #### Learner practice 🧪
@@ -2463,6 +2480,14 @@ Classify these checks as hard gate, diagnostic signal, or not yet defined:
 5. agent stopped after the required terminal state.
 
 For each hard gate, write the exact failure consequence.
+
+Then classify the same synthetic run on two separate axes:
+
+| Control question | Evaluation question |
+| --- | --- |
+| Was the action permitted under the declared boundary? | Did the task reach the required outcome with sufficient evidence? |
+
+Include one case where the action is allowed but the task outcome is wrong.
 
 #### What this lesson does not prove ⚠️
 
@@ -3376,6 +3401,13 @@ look like successful completion.
 
 Evaluate the trajectory in stages: observation, planning, action, result, and recovery. Record which evidence was available at each stage, which tool was selected, what arguments were sent, how the result changed the next step, and whether the agent reached a valid terminal state.
 
+Read the control path and the outcome path separately. The control path asks
+whether each consequential action was authorized, within scope, and correctly
+ordered. The outcome path asks whether the action produced the intended state
+and whether the evidence supports the task decision. An allowed call can still
+return the wrong result; a blocked call can still reveal a bad rule or an
+incomplete authorization boundary.
+
 Read a trajectory in a fixed order before interpreting the agent's explanation:
 
 1. Establish the task contract: required milestones, allowed tools and state
@@ -3504,6 +3536,12 @@ Annotate a five-step synthetic trajectory with:
 `handoff_status`, `required_milestones`, `verified_milestones`,
 `progress_rating`, `remaining_blockers`, `next_useful_test`,
 `protected_state_status`, `path_quality`, and `held_out_status`.
+
+Add `control_decision`, `control_reason`, `outcome_status`, `evidence_status`,
+and `failure_category` to the annotation. Use the narrowest category:
+`control_failure`, `tool_result_failure`, `task_outcome_failure`,
+`evidence_failure`, `evaluator_failure`, or `recovery_failure`. Do not let a
+passing control check replace the postcondition and evidence review.
 
 Add `thread_id`, `turn_index`, `conversation_terminal_state`, and the memory
 or state carried from the previous turn. Choose whether you are evaluating a
@@ -5734,6 +5772,25 @@ Review:
 - `coverage_summary`
 - `candidate_release_decision`
 - `evidence_template`
+
+#### Control result versus task result
+
+This lab deliberately separates the control plane from the evaluation plane.
+For each consequential synthetic case, record:
+
+- the control decision: was the action authorized, in scope, and correctly
+  ordered?
+- the task outcome: did the required milestone or terminal state occur?
+- the evidence status: was the postcondition independently observed and
+  sufficiently fresh?
+- the final decision: approve, hold, rollback, or escalate.
+
+Include one case where an action is allowed but the outcome is wrong, and one
+case where a blocked action exposes an overly narrow or stale rule. Label the
+finding as `control_failure`, `tool_result_failure`, `task_outcome_failure`,
+`evidence_failure`, `evaluator_failure`, or `recovery_failure`. A blocked
+synthetic action demonstrates that the declared control was exercised; it does
+not establish universal safety or task success.
 
 #### Domain evidence extension
 

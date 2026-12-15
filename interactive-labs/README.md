@@ -1,43 +1,16 @@
-# Interactive Evaluation Labs
+# Interactive labs
 
-This is a static, browser-based companion to the public LLM and Agent
-Evaluation Lab. It gives learners a fast way to explore three evaluation
-concepts before running the repository labs:
+These static pages are browser-based companions for the course. They use
+synthetic, declared cases only: no installation, provider key, network request,
+or live repository is required.
 
-1. transport status versus semantic outcome;
-2. evaluator composition and blocking evidence; and
-3. agent trajectories, partial progress, and recovery; and
-4. terminal-task success versus evidence-supported claim support.
-
-The interaction uses synthetic, deterministic data. It does not call a model,
-require credentials, store questions, or claim production readiness.
-
-## Run locally
-
-From this repository:
-
-```bash
-python3 -m http.server 8000
-```
-
-Open `http://localhost:8000/interactive-labs/`.
-
-## Learner contract
-
-Each interaction follows the same path:
-
-- **Try** — change one declared condition.
-- **Observe** — inspect the visible result.
-- **Explain** — connect the change to the decision.
-- **Verify** — check the evidence and limitation.
-
-The catalog links to separate lab pages so learners can focus on one concept at
-a time, return to the catalog, and continue deeper into the related course
-lesson and executable repository lab.
+Start with the [Agent Reliability Field Lab](agent-reliability-field-lab.html)
+to compare permission, task outcome, evidence status, and final decision in one
+bounded workflow.
 
 ## Worked artifact and feedback checkpoint
 
-The trajectory lab is paired with a [worked Training Builder artifact](../course/WORKED_TRAINING_ARTIFACT_TRAJECTORY.md).
+The trajectory lesson is paired with a [worked Training Builder artifact](../course/WORKED_TRAINING_ARTIFACT_TRAJECTORY.md).
 Use it to see how an objective, ordered learning path, evidence requirement,
 accessibility path, assessment boundary, and limitation fit together.
 

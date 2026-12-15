@@ -27,6 +27,7 @@ or mastery by itself.
 You will build an evaluation workflow that can distinguish:
 
 - a request that returned successfully from a task that actually succeeded;
+- a control permission from a task outcome, evidence status, and final decision;
 - an exact-rule check from a semantic check, which judges meaning rather than
   identical text;
 - a model score from evidence that supports a release decision;
@@ -100,6 +101,11 @@ repository holds the reusable teaching layer: audience calibration,
 demonstration-first instruction, failure-driven labs, instructor calibration,
 and learner adoption evidence. This course remains the canonical source for
 its lessons and synthetic labs.
+
+For a compact browser-based companion, open the
+[Agent Reliability Field Lab](interactive-labs/agent-reliability-field-lab.html).
+It uses five synthetic cases to make control permission, task outcome, evidence
+status, and final decision visible before learners run the Python labs.
 
 For the companion research record, see the
 [response-quality measurement study](https://github.com/julie-elkins/llm-eval-validity/tree/main/research/response-quality).
@@ -200,6 +206,10 @@ Optional:
 - [Optional Codex coding-agent evaluation](labs/optional-codex-agent-adapter/README.md) —
   evaluate repository scope, commands, tests, patch evidence, safety, and
   human review without requiring live Codex access.
+- [Optional Harness Change Audit](labs/optional-harness-change-audit/README.md) —
+  compare a simplified harness with an unchanged control using task outcome,
+  repeated runs, cost, latency, retries, negative controls, and unintended
+  changes.
 - [Optional RAG failure-decomposition lab](labs/optional-rag-failure-decomposition/README.md) —
   separate retrieval, context, grounding, citation, and generation failures using
   deterministic synthetic documents.
@@ -208,6 +218,9 @@ Optional:
   classify root-cause hypotheses, use replay as a diagnostic filter, require
   full validation, and draft a use-case-specific evaluator without treating
   the recommendation as production approval.
+- [Agent Reliability Field Lab](course/AGENT_RELIABILITY_FIELD_LAB.md) —
+  compare allowed, blocked, failed, unknown, and evidence-missing paths while
+  keeping control status separate from task success.
 - [Teaching strategy integration](course/TEACHING_STRATEGIES.md) — use the
   public teaching cards to plan audience calibration, demonstrations, labs,
   assessment, and bounded learner evidence.

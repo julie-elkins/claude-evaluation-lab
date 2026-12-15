@@ -177,6 +177,15 @@ coding-agent lab](../labs/optional-codex-agent-adapter/README.md) after the
 agent, observability, security, and release modules. The extension is not a
 numbered lesson and does not change the required 48-lesson path.
 
+### Optional extension — Harness simplification and agent delivery
+
+Use the [optional harness-simplification lesson](lesson-scripts/optional-harness-simplification-and-agent-delivery.md)
+and the [Harness Change Audit](../labs/optional-harness-change-audit/README.md)
+after the release and coding-agent extensions. Compare a candidate harness with
+an unchanged control before removing instructions, delegation, or other
+scaffolding. Keep cost, task outcome, repeated-run reliability, control-path
+findings, and unintended changes separate.
+
 ### Optional extension — Trace-to-Evaluator Design Skill
 
 Use the [Trace-to-Evaluator Design Skill](TRACE_TO_EVALUATOR_SKILL.md) after
