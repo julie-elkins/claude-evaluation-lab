@@ -64,6 +64,14 @@ prompt, skill, model setting, tool description, policy, or harness component.
 The evaluation is not only a scorecard after the fact; it is the evidence used
 to decide whether the candidate should be kept, rejected, or reverted.
 
+Partial credit needs an explicit completion boundary. Partial credit is a
+fractional progress score, not proof that the task reached its terminal state.
+If it is used to select or train an agent, it can favour incomplete trajectories
+that collect easy checks without finishing. Report completion, partial
+progress, evaluator agreement, and training reward separately. Declare whether
+partial credit is diagnostic only or part of optimisation before comparing
+variants.
+
 Separate the cases used to tune the candidate from the cases used to decide
 whether it generalizes. Tuning cases help diagnose and improve the change.
 Held-out cases remain unseen by the tuning loop and provide a less-contaminated
