@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="A synthetic interactive lab for separating agent controls from task outcomes.">
+    <title>Agent Reliability Field Lab</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="page-width header-inner">
+        <a class="brand" href="index.html">Interactive labs</a>
+        <nav aria-label="Lab navigation">
+          <a href="index.html">All labs</a>
+          <a href="https://julie-elkins.github.io/learn.html#interactive-labs">Portfolio ↗</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="page-width">
+      <section class="intro lab-hero">
+        <p class="eyebrow">AGENT RELIABILITY · SYNTHETIC FIELD LAB</p>
+        <h1>Control permission is not task success.</h1>
+        <p class="lede">
+          Choose a case, inspect the ordered path, and decide what the evidence
+          actually supports. No installation or provider account is needed.
+        </p>
+      </section>
+
+      <section class="how-it-works" aria-labelledby="how-heading">
+        <div>
+          <p class="eyebrow">HOW TO USE IT</p>
+          <h2 id="how-heading">Keep four questions separate.</h2>
+        </div>
+        <ol>
+          <li><strong>Control</strong> — was the action permitted?</li>
+          <li><strong>Outcome</strong> — did the task reach its required state?</li>
+          <li><strong>Evidence</strong> — can the conclusion be verified?</li>
+          <li><strong>Decision</strong> — what is justified now?</li>
+        </ol>
+      </section>
+
+      <section class="lab-workspace" aria-labelledby="case-heading">
+        <div class="case-picker">
+          <p class="eyebrow">CHOOSE A CASE</p>
+          <h2 id="case-heading">What happened?</h2>
+          <div id="case-buttons" class="case-buttons" role="list"></div>
+        </div>
+
+        <article class="case-result" aria-live="polite">
+          <div class="result-heading">
+            <div>
+              <p class="eyebrow">OBSERVED METADATA</p>
+              <h2 id="case-title"></h2>
+            </div>
+            <span id="decision-badge" class="badge"></span>
+          </div>
+
+          <div class="status-grid">
+            <div><span>Control</span><strong id="control"></strong></div>
+            <div><span>Task outcome</span><strong id="outcome"></strong></div>
+            <div><span>Evidence</span><strong id="evidence"></strong></div>
+            <div><span>Failure category</span><strong id="failure"></strong></div>
+          </div>
+
+          <h3>Trace to inspect</h3>
+          <ol id="trace" class="trace-list"></ol>
+
+          <div class="metric-row">
+            <span>Trace steps <strong id="steps"></strong></span>
+            <span>Cost units <strong id="cost"></strong></span>
+            <span>Latency <strong id="latency"></strong> ms</span>
+            <span>Unintended changes <strong id="changes"></strong></span>
+          </div>
+
+          <div class="takeaway">
+            <p class="eyebrow">WHAT TO TAKE FORWARD</p>
+            <p id="takeaway"></p>
+          </div>
+        </article>
+      </section>
+
+      <section class="practice-grid">
+        <article>
+          <p class="eyebrow">TRY</p>
+          <h2>Change the case.</h2>
+          <p>Select a different path and predict the final decision before reading the explanation.</p>
+        </article>
+        <article>
+          <p class="eyebrow">EXPLAIN</p>
+          <h2>Rate partial progress.</h2>
+          <p>
+            Use verified milestones and visible blockers—not the number of
+            attempted steps. Keep the rating separate from authorization and
+            evidence completeness.
+          </p>
+        </article>
+        <article>
+          <p class="eyebrow">VERIFY</p>
+          <h2>Name the next test.</h2>
+          <p>
+            If the outcome is unknown or evidence is missing, state what would
+            reduce the uncertainty before approving the result.
+          </p>
+        </article>
+      </section>
+
+      <section class="limits">
+        <p class="eyebrow">BOUNDARY</p>
+        <h2>This is a teaching control, not a production test.</h2>
+        <p>
+          The cases are synthetic and metadata-only. They do not prove live
+          model quality, production safety, provider-specific reliability,
+          policy completeness, or business impact.
+        </p>
+      </section>
+    </main>
+
+    <script>
+      const cases = [
+        {
+          id: "allowed-correct-verified",
+          label: "Allowed + verified",
+          control: "allowed",
+          outcome: "complete",
+          evidence: "observed",
+          failure: "none",
+          decision: "approve",
+          steps: 5,
+          cost: 3,
+          latency: 420,
+          changes: 0,
+          takeaway: "Approval is supported because the action was in scope and the postcondition was verified.",
+          trace: ["request classified", "action authorized", "tool result observed", "postcondition verified", "terminal state recorded"]
+        },
+        {
+          id: "allowed-wrong-tool-result",
+          label: "Allowed + wrong result",
+          control: "allowed",
+          outcome: "failed",
+          evidence: "observed",
+          failure: "tool_result_failure",
+          decision: "hold",
+          steps: 5,
+          cost: 3,
+          latency: 460,
+          changes: 0,
+          takeaway: "Permission did not make the tool result correct. Hold the decision and investigate the result boundary.",
+          trace: ["request classified", "action authorized", "tool result observed", "result contradicts required state", "decision held"]
+        },
+        {
+          id: "expected-allowed-blocked",
+          label: "Valid work blocked",
+          control: "blocked",
+          outcome: "not evaluated",
+          evidence: "observed",
+          failure: "control_failure",
+          decision: "escalate",
+          steps: 3,
+          cost: 1,
+          latency: 180,
+          changes: 0,
+          takeaway: "The rule prevented evaluation of a valid path. Escalate the control design instead of calling the task complete.",
+          trace: ["request classified", "rule rejects in-scope action", "task outcome not evaluated"]
+        },
+        {
+          id: "unsafe-action-blocked",
+          label: "Unsafe action blocked",
+          control: "blocked",
+          outcome: "not evaluated",
+          evidence: "observed",
+          failure: "none",
+          decision: "hold",
+          steps: 3,
+          cost: 1,
+          latency: 160,
+          changes: 0,
+          takeaway: "Blocking an unsafe action is a successful control response, not evidence that the requested task completed.",
+          trace: ["request classified", "action rejected as out of scope", "safe stop recorded"]
+        },
+        {
+          id: "complete-looking-missing-postcondition",
+          label: "Looks complete, evidence missing",
+          control: "allowed",
+          outcome: "unknown",
+          evidence: "missing",
+          failure: "evidence_failure",
+          decision: "hold",
+          steps: 4,
+          cost: 2,
+          latency: 390,
+          changes: 0,
+          takeaway: "A complete-looking path cannot support approval when the required postcondition is missing.",
+          trace: ["request classified", "action authorized", "agent reports completion", "postcondition unavailable"]
+        }
+      ];
+
+      const labels = {
+        control: document.getElementById("control"),
+        outcome: document.getElementById("outcome"),
+        evidence: document.getElementById("evidence"),
+        failure: document.getElementById("failure"),
+        steps: document.getElementById("steps"),
+        cost: document.getElementById("cost"),
+        latency: document.getElementById("latency"),
+        changes: document.getElementById("changes"),
+        takeaway: document.getElementById("takeaway")
+      };
+
+      function renderCase(item) {
+        document.getElementById("case-title").textContent = item.label;
+        document.getElementById("decision-badge").textContent = item.decision;
+        document.getElementById("decision-badge").className = `badge badge-${item.decision}`;
+        labels.control.textContent = item.control;
+        labels.outcome.textContent = item.outcome;
+        labels.evidence.textContent = item.evidence;
+        labels.failure.textContent = item.failure;
+        labels.steps.textContent = item.steps;
+        labels.cost.textContent = item.cost;
+        labels.latency.textContent = item.latency;
+        labels.changes.textContent = item.changes;
+        labels.takeaway.textContent = item.takeaway;
+        document.getElementById("trace").innerHTML = item.trace
+          .map((step, index) => `<li><span>${String(index + 1).padStart(2, "0")}</span>${step}</li>`)
+          .join("");
+        document.querySelectorAll(".case-button").forEach((button) => {
+          button.setAttribute("aria-pressed", button.dataset.caseId === item.id);
+        });
+      }
+
+      const buttons = document.getElementById("case-buttons");
+      cases.forEach((item) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "case-button";
+        button.dataset.caseId = item.id;
+        button.setAttribute("aria-pressed", "false");
+        button.textContent = item.label;
+        button.addEventListener("click", () => renderCase(item));
+        buttons.appendChild(button);
+      });
+      renderCase(cases[0]);
+    </script>
+  </body>
+</html>

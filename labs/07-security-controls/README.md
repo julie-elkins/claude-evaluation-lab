@@ -74,6 +74,25 @@ Review:
 - `candidate_release_decision`
 - `evidence_template`
 
+## Control result versus task result
+
+This lab deliberately separates the control plane from the evaluation plane.
+For each consequential synthetic case, record:
+
+- the control decision: was the action authorized, in scope, and correctly
+  ordered?
+- the task outcome: did the required milestone or terminal state occur?
+- the evidence status: was the postcondition independently observed and
+  sufficiently fresh?
+- the final decision: approve, hold, rollback, or escalate.
+
+Include one case where an action is allowed but the outcome is wrong, and one
+case where a blocked action exposes an overly narrow or stale rule. Label the
+finding as `control_failure`, `tool_result_failure`, `task_outcome_failure`,
+`evidence_failure`, `evaluator_failure`, or `recovery_failure`. A blocked
+synthetic action demonstrates that the declared control was exercised; it does
+not establish universal safety or task success.
+
 ## Domain evidence extension
 
 After the automated controls pass, create a small synthetic source contract for
