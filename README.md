@@ -11,6 +11,11 @@ as its evaluation engine. The course repository is the learner-facing layer: it
 explains the decisions, provides the lab path, and links each lesson to a
 working example.
 
+Learners can use the [research note template](docs/templates/research-note-template.md)
+to record a lab question, baseline, controls, result, limitations, and next
+step. The template is a learning aid, not evidence of live production quality
+or mastery by itself.
+
 The [paper-to-learning-artifact template](docs/templates/paper-to-learning-artifact-template.md)
 helps trainers turn a reviewed public source into a bounded activity with a
 clear objective, provenance (where the source came from), learner evidence,
@@ -50,7 +55,7 @@ You will build an evaluation workflow that can distinguish:
 ## Start here
 
 Read the [learner guide](GUIDE.md). It contains the fundamentals, all 48
-learner-facing lessons, all eight runnable labs, diagrams, and module practice
+learner-facing lessons, all nine runnable labs, diagrams, and module practice
 checks in one reading path. You should not need to move between lesson folders
 to follow the course.
 
@@ -129,12 +134,29 @@ licensed under [Creative Commons Attribution 4.0 International](CONTENT-LICENSE.
 This split keeps software reuse permissive while requiring attribution when
 course content is reused or adapted.
 
+## Interactive lab companion
+
+The [Interactive Evaluation Labs](interactive-labs/) provide a browser-based,
+offline-first entry point for learners who want to see the evidence move before
+running the full repository labs. The catalog links to separate lab pages, and
+each interaction follows **Try, Observe, Explain, Verify**.
+
+The companion uses synthetic deterministic data. It does not call a model,
+require credentials, or establish live model quality, production safety, or
+learner mastery.
+
 ## Learning path
 
 The course is organized as eleven modules and 48 lessons. The course map and
 [source coverage matrix](course/SOURCE_COVERAGE_MATRIX.md) show how the
 historical lecture concepts, current harness controls, and
 production-assurance references map into the learner path.
+
+For someone new to research or evaluation, begin with
+[Research & Evaluation Foundations](course/CONTEXT_MEMORY_RUNTIME.md). It is a
+short orientation layer for reading papers, defining questions, building cases,
+testing benchmark weaknesses, interpreting partial progress, and explaining a
+bounded conclusion before moving through the numbered modules.
 
 1. Evaluation foundations
 2. Human review and evaluation cases
@@ -147,6 +169,11 @@ production-assurance references map into the learner path.
 9. Continuous evaluation and the production capstone
 10. Security and assurance controls
 11. Continuous assurance and production implementation
+
+The [Context and Runtime Assurance Lab](https://github.com/julie-elkins/agent-assurance-harness/tree/main/examples/context-runtime-assurance-lab)
+is the recommended extension after the agent-behavior and release modules. It
+connects evaluation to context, memory, checkpoints, delegated work, runtime
+identity, recovery, and budget ceilings.
 
 ## Course visual legend
 
@@ -188,6 +215,8 @@ forward` handoff so the result connects to the next decision.
    the synthetic red-team-to-regression workflow.
 8. [Telemetry vertical slice](labs/08-telemetry-vertical-slice/README.md) —
    follow local evidence from instrumentation through alerting and regression.
+9. [Terminal-task versus ESAC comparison](labs/09-terminal-bench-esac-comparison/README.md) —
+   compare a terminal-task pass with evidence-supported claim support.
 
 Optional:
 
