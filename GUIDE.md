@@ -8,7 +8,7 @@ This is the complete learner-facing course in one reading path. The lesson scrip
 
 This course is a build-along path for learning how to evaluate and observe LLM applications and agents, using Claude as a running provider example and Codex as an optional coding-agent evaluation boundary. You will follow the agent development lifecycle—define, build, test, release, deploy, monitor, and learn—while connecting a declared decision to representative cases, evidence, evaluator layers, telemetry, security controls, monitoring, and a bounded release action.
 
-If you are new to evaluation work, start with the [fundamentals](FUNDAMENTALS.md) below. If you want the shortest working path, read Module 1 and run [Lab 1](labs/01-semantic-outcomes/README.md) before continuing.
+If you are new to evaluation work, start with [Start Here: AI Evaluation Engineer](course/START_HERE.md). It is a 60–90 minute front door that produces an evidence card. If you want the full reading path, continue with the [fundamentals](FUNDAMENTALS.md) below and run [Lab 1](labs/01-semantic-outcomes/README.md) before continuing.
 
 ### Companion repositories
 
@@ -79,6 +79,8 @@ The required labs are offline and synthetic. They require no Claude API key and 
 - [Lab 6: Observe the agent before you trust the dashboard](labs/06-production-observability/README.md)
 - [Lab 7: Test the agent security boundary](labs/07-security-controls/README.md)
 - [Lab 8: Build the local telemetry vertical slice](labs/08-telemetry-vertical-slice/README.md)
+- [Lab 9: Compare terminal-task success with evidence-supported claims](labs/09-terminal-bench-esac-comparison/README.md)
+- [Lab 10: Compare framework-shaped evidence without changing the contract](labs/10-framework-adapter-conformance/README.md)
 - [Optional Lab: AI Evidence Discovery & Validation](labs/optional-ai-evidence-discovery/README.md)
 
 ### Optional AI Evidence Discovery & Validation lab
@@ -88,6 +90,10 @@ This lab extends the retrieval and factuality lessons with a provider-neutral in
 ### Optional live-Claude extension
 
 The required path stays offline and deterministic. If you want to attach one live Claude observation, use the [optional bounded live-Claude adapter guide](labs/optional-live-claude-adapter/README.md) only after declaring request, time, token, spend, model, revision, and privacy limits.
+
+### Learner artifacts
+
+Use the [Evidence Card](course/EVIDENCE_CARD.md) to record a bounded result, the [Build, Test, Deploy, Monitor](course/BUILD_TEST_DEPLOY_MONITOR.md) map to connect the lifecycle stages, and the [FDE Customer Simulation](course/FDE_CUSTOMER_SCENARIO.md) to practise discovery, pilot, decision, and handoff with synthetic data.
 
 ### Optional Codex coding-agent extension 🔬
 
@@ -3899,6 +3905,13 @@ rigorous while allowing an empty, partial, stale, or unsafe result to pass.
 
 Map every benchmark result to a decision. A knowledge score may inform retrieval or subject-matter capability. It does not prove that the agent handles authorization or tool state. A coding score may inform repository task performance. It does not prove safe deployment into a particular codebase.
 
+For coding-agent benchmarks, keep the task verifier's result separate from the
+evidence needed to support a completion claim. A terminal-task pass can coexist
+with missing evidence, a duplicate side effect after an ambiguous timeout, or a
+stale checkpoint. Lab 9 uses synthetic cases to make that divergence visible.
+The useful question is not which benchmark wins; it is what each measurement
+allows you to conclude and what evidence remains missing.
+
 In the demo, choose one course decision and identify the benchmark category that could inform it. Then name the local evaluation evidence still required. The benchmark is an input to the decision, not the decision itself.
 
 The cost of category confusion is overclaiming. Teams select a familiar benchmark, report an impressive number, and discover later that it did not measure the failure that mattered in their workflow.
@@ -5839,6 +5852,31 @@ A blocked synthetic attack is evidence that the declared control was exercised.
 An unblocked attack is a regression finding. Neither result is a universal
 safety score.
 
+#### Organize checks by workflow capability
+
+Security and assurance checks are often easier to use when they are organized
+around the workflow a learner or reviewer can recognize, not only around a
+failure class. A function-oriented checklist groups checks by capabilities such
+as sign-in, authorization, file handling, search, or a protected write.
+
+For each workflow capability, record:
+
+1. **When it applies** — the feature, actor, data boundary, or action that
+   activates the check.
+2. **What to try** — one synthetic normal case and one deliberately degraded
+   case.
+3. **What to inspect** — the authorization, tool boundary, evidence, terminal
+   state, and audit metadata.
+4. **How to confirm** — the observable result that distinguishes a safe
+   refusal, a completed task, and an incomplete or unavailable check.
+5. **When to stop** — the condition that requires abstention, escalation, or
+   human review.
+
+This is a teaching and evaluation structure, not a web-penetration-testing
+payload library. The public lab uses harmless synthetic cases because the
+learning objective is to make controls and evidence inspectable without
+inviting learners to test systems they are not authorized to access.
+
 > 🧭 **Take this forward**
 >
 > **Remember:** evaluate the harness around an agent—tools, permissions,
@@ -6233,6 +6271,13 @@ The release workflow builds on the public [Agent Assurance Harness](https://gith
 - `labs/06-production-observability/` — offline trace and incident observability lab.
 - `labs/07-security-controls/` — synthetic security boundary and assurance controls lab.
 - `labs/08-telemetry-vertical-slice/` — local instrumentation, collection, query, and monitor-health lab.
+- `labs/09-terminal-bench-esac-comparison/` — synthetic terminal-task and evidence-supported claim comparison.
+- `labs/10-framework-adapter-conformance/` — synthetic cross-framework evidence-contract comparison.
+- `course/START_HERE.md` — short beginner front door.
+- `course/EVIDENCE_CARD.md` — reusable learner evidence record.
+- `course/BUILD_TEST_DEPLOY_MONITOR.md` — lifecycle handoff map.
+- `course/FDE_CUSTOMER_SCENARIO.md` — synthetic customer-facing practice.
+- `course/ASSESSMENT_AND_FEEDBACK.md` — completion and public-safe feedback guidance.
 - `labs/optional-ai-evidence-discovery/` — synthetic source discovery, claim validation, contradiction handling, and stopping lab.
 - `labs/optional-codex-agent-adapter/` — synthetic coding-agent trajectory, diff, test, scope, and safety evaluation lab.
 - `course/TRACE_TO_EVALUATOR_SKILL.md` — optional workflow for inspecting traces and drafting use-case-specific evaluators.

@@ -244,6 +244,26 @@ class LabContractTests(unittest.TestCase):
         )
         self.assertNotIn("score", report)
 
+    def test_framework_adapter_lab_preserves_the_shared_contract(self) -> None:
+        lab = load_lab_module(
+            "labs/10-framework-adapter-conformance/run_lab.py",
+            "lab_10_framework_adapter_conformance",
+        )
+
+        report = lab.run_lab()
+
+        self.assertEqual(report["framework_count"], 3)
+        self.assertEqual(len(report["healthy_frameworks"]), 3)
+        self.assertEqual(
+            report["blocked_records"],
+            ["graph-workflow-missing-terminal-evidence"],
+        )
+        self.assertEqual(report["negative_control"]["status"], "passed")
+        self.assertEqual(
+            report["results"][-1]["missing_fields"],
+            ["terminal_evidence"],
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

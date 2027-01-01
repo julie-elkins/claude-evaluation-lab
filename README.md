@@ -55,10 +55,11 @@ You will build an evaluation workflow that can distinguish:
 
 ## Start here
 
-Read the [learner guide](GUIDE.md). It contains the fundamentals, all 48
-learner-facing lessons, all nine runnable labs, diagrams, and module practice
-checks in one reading path. You should not need to move between lesson folders
-to follow the course.
+Read [Start Here: AI Evaluation Engineer](course/START_HERE.md) for the
+60–90 minute front door. Then use the [learner guide](GUIDE.md), which contains
+the fundamentals, all 48 learner-facing lessons, runnable labs, diagrams, and
+module practice checks in one reading path. You should not need to move between
+lesson folders to follow the course.
 
 ## 🔎 Search before authoring
 
@@ -176,10 +177,24 @@ bounded conclusion before moving through the numbered modules.
 10. Security and assurance controls
 11. Continuous assurance and production implementation
 
+The lifecycle map in [Build, Test, Deploy, Monitor](course/BUILD_TEST_DEPLOY_MONITOR.md)
+shows how a lab result becomes a release, monitoring, and learning artifact.
+Use the [Evidence Card](course/EVIDENCE_CARD.md) after every meaningful lab.
+
 The [Context and Runtime Assurance Lab](https://github.com/julie-elkins/agent-assurance-harness/tree/main/examples/context-runtime-assurance-lab)
 is the recommended extension after the agent-behavior and release modules. It
 connects evaluation to context, memory, checkpoints, delegated work, runtime
 identity, recovery, and budget ceilings.
+
+For a provider-portable comparison, run [Lab 10: Framework Adapter
+Conformance](labs/10-framework-adapter-conformance/README.md). An adapter is a
+small connector that maps a framework-shaped run record into the same evidence
+contract; this lab stays synthetic and does not install provider SDKs.
+
+For customer-facing practice, use the [FDE Customer
+Simulation](course/FDE_CUSTOMER_SCENARIO.md). FDE means forward-deployed
+engineer, a role that adapts a technical system to a customer's environment and
+helps move it safely toward operation.
 
 ## Course visual legend
 
@@ -223,6 +238,8 @@ forward` handoff so the result connects to the next decision.
    follow local evidence from instrumentation through alerting and regression.
 9. [Terminal-task versus ESAC comparison](labs/09-terminal-bench-esac-comparison/README.md) —
    compare a terminal-task pass with evidence-supported claim support.
+10. [Framework adapter conformance](labs/10-framework-adapter-conformance/README.md) —
+    compare framework-shaped records without changing the evidence contract.
 
 Optional:
 
@@ -253,6 +270,8 @@ Optional:
 - [Teaching strategy integration](course/TEACHING_STRATEGIES.md) — use the
   public teaching cards to plan audience calibration, demonstrations, labs,
   assessment, and bounded learner evidence.
+- [Assessment and learner feedback](course/ASSESSMENT_AND_FEEDBACK.md) — use
+  the completion checklist, evidence tiers, and public-safe feedback format.
 
 ## Quick start
 
@@ -299,11 +318,11 @@ tests/        standard-library contract tests for the course labs
 Available now:
 
 - the complete 48-lesson learner guide and recording scripts;
-- eight offline, deterministic labs covering Modules 1–11;
+- ten offline, deterministic labs covering Modules 1–11;
 - the source coverage matrix, fundamentals, glossary, and cream visual system;
 - validation scripts for the generated guide; and
 - a CI contract that rebuilds the guide, runs the contract tests, and runs all
-  eight required labs; and
+  the required lab contracts; and
 - links to the companion design guide, Apple lab, harness, website, videos,
   OpenTelemetry, Phoenix, Langfuse, LangSmith, and the optional Codex
   coding-agent track.

@@ -1,7 +1,7 @@
 # Course map
 
 Start with the generated [learner guide](../GUIDE.md). It contains the
-fundamentals, all 48 learner-facing lessons, all nine runnable labs, diagrams, and
+fundamentals, all 48 learner-facing lessons, the runnable labs, diagrams, and
 module practice checks in one reading path. This file remains the compact
 authoring map; the lesson scripts and optional-track source remain the editable
 recording source.
@@ -29,6 +29,11 @@ analysis, and interview-ready explanations of partial progress.
 The optional Codex track adds a coding-agent boundary. It evaluates repository
 scope, command and tool trajectory, patch evidence, tests, safety controls, and
 human review without making live Codex access a prerequisite.
+
+Use [Start Here: AI Evaluation Engineer](START_HERE.md) for the shortest
+beginner route. Use [Build, Test, Deploy, Monitor](BUILD_TEST_DEPLOY_MONITOR.md)
+to connect the modules to an operating lifecycle, and use the [Evidence
+Card](EVIDENCE_CARD.md) to record the result.
 
 ## Audience and prerequisites
 
@@ -215,6 +220,19 @@ Use [Lab 9](../labs/09-terminal-bench-esac-comparison/README.md) after
 Lessons 25–29. It compares a terminal-task benchmark view with ESAC's
 evidence-supported claim view using deterministic synthetic cases. It is an
 offline teaching control, not a live Terminal-Bench run or a provider score.
+
+### Required extension — Framework adapter conformance
+
+Use [Lab 10](../labs/10-framework-adapter-conformance/README.md) after Modules
+4–5. It compares synthetic records shaped like different framework workflows
+while preserving one evidence contract. The lab demonstrates portability of the
+evaluation method, not correctness of any provider or framework.
+
+### Applied extension — FDE customer simulation
+
+Use the [FDE Customer Simulation](FDE_CUSTOMER_SCENARIO.md) after the release
+capstone. It turns the evaluation into a customer-facing discovery, pilot,
+decision, and handoff exercise using synthetic data.
 
 ## Production pattern
 
