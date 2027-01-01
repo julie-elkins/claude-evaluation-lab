@@ -21,6 +21,11 @@ connects those evaluations to production-oriented assurance: telemetry, security
 controls, monitoring, incident response, and the trace-to-test-case feedback
 loop.
 
+The recommended beginner front door is
+[Research & Evaluation Foundations](CONTEXT_MEMORY_RUNTIME.md). It is a compact
+orientation for paper reading, protocol design, benchmark attacks, evidence
+analysis, and interview-ready explanations of partial progress.
+
 The optional Codex track adds a coding-agent boundary. It evaluates repository
 scope, command and tool trajectory, patch evidence, tests, safety controls, and
 human review without making live Codex access a prerequisite.
