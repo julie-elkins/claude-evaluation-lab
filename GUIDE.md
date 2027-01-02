@@ -9,11 +9,13 @@ This is the complete learner-facing course in one reading path. The lesson scrip
 This course is a build-along path for learning how to evaluate and observe LLM applications and agents, using Claude as a running provider example and Codex as an optional coding-agent evaluation boundary. You will follow the agent development lifecycle—define, build, test, release, deploy, monitor, and learn—while connecting a declared decision to representative cases, evidence, evaluator layers, telemetry, security controls, monitoring, and a bounded release action.
 
 If you are new to evaluation work, start with [Start Here: AI Evaluation Engineer](course/START_HERE.md). It is a 60–90 minute front door that produces an evidence card. If you want the full reading path, continue with the [fundamentals](FUNDAMENTALS.md) below and run [Lab 1](labs/01-semantic-outcomes/README.md) before continuing.
+For customer-facing practice, use the [FDE Learning Path](course/FDE_LEARNING_PATH.md). It connects the existing course, labs, harness, customer simulation, and portfolio into seven stages from customer question to defensible handoff.
 
 ### Companion repositories
 
 - [Claude Architect Lab](https://github.com/julie-elkins/claude-architect-lab) — prerequisite patterns for agent loops, tools, configuration, prompting, context, and reliability.
 - [Agent Assurance Harness](https://github.com/julie-elkins/agent-assurance-harness) — the public offline harness used by this course to demonstrate evidence contracts, evaluator controls, and release-boundary checks.
+- [AI-FDE Learning](https://github.com/arsiddiqui/AI-FDE-Learning) — related external learning for implementation breadth; supplementary only, not a course dependency or endorsement.
 
 ### Learning path
 
@@ -81,6 +83,7 @@ The required labs are offline and synthetic. They require no Claude API key and 
 - [Lab 8: Build the local telemetry vertical slice](labs/08-telemetry-vertical-slice/README.md)
 - [Lab 9: Compare terminal-task success with evidence-supported claims](labs/09-terminal-bench-esac-comparison/README.md)
 - [Lab 10: Compare framework-shaped evidence without changing the contract](labs/10-framework-adapter-conformance/README.md)
+- [Lab 11: Compare confinement and covert-channel evidence](labs/11-confinement-and-covert-channels/README.md)
 - [Optional Lab: AI Evidence Discovery & Validation](labs/optional-ai-evidence-discovery/README.md)
 
 ### Optional AI Evidence Discovery & Validation lab
@@ -93,7 +96,45 @@ The required path stays offline and deterministic. If you want to attach one liv
 
 ### Learner artifacts
 
-Use the [Evidence Card](course/EVIDENCE_CARD.md) to record a bounded result, the [Build, Test, Deploy, Monitor](course/BUILD_TEST_DEPLOY_MONITOR.md) map to connect the lifecycle stages, and the [FDE Customer Simulation](course/FDE_CUSTOMER_SCENARIO.md) to practise discovery, pilot, decision, and handoff with synthetic data.
+Use the [Evidence Card](course/EVIDENCE_CARD.md) to record a bounded result, the [Build, Test, Deploy, Monitor](course/BUILD_TEST_DEPLOY_MONITOR.md) map to connect the lifecycle stages, the [FDE Learning Path](course/FDE_LEARNING_PATH.md) to connect the existing assets, and the [FDE Customer Simulation](course/FDE_CUSTOMER_SCENARIO.md) to practise discovery, pilot, decision, and handoff with synthetic data.
+
+### Related external learning
+
+[AI-FDE Learning](https://github.com/arsiddiqui/AI-FDE-Learning) is a supplementary implementation curriculum. It is not required to complete this course and does not replace the course's evaluation, evidence, assurance, or bounded-decision path.
+
+### FDE Learning Path: From Customer Question to Defensible Handoff
+
+FDE means **forward-deployed engineer**: a practitioner who adapts a technical
+system to a customer's environment and helps move it safely toward operation.
+This path is first-party course guidance. It composes the existing course, labs,
+harness, customer simulation, and portfolio rather than making an external
+curriculum a dependency.
+
+#### The seven-stage path
+
+1. **Understand the FDE role.** Read the [FDE role guide](https://github.com/julie-elkins/ai-evaluation-engineer-role-guide) and the [customer simulation](FDE_CUSTOMER_SCENARIO.md). Identify the customer decision, technical constraints, risk owner, and evidence owner.
+2. **Frame a customer problem.** Use the simulation to turn a broad request into a bounded decision, representative cases, data-readiness questions, and a success contract.
+3. **Build a bounded AI workflow.** A bounded workflow has explicit limits on access, tools, state changes, claims, time, and cost. Use [Lab 4](../labs/04-agent-behavior/README.md) and [Build, Test, Deploy, Monitor](BUILD_TEST_DEPLOY_MONITOR.md).
+4. **Evaluate behavior and partial progress.** Use [Lab 3](../labs/03-automated-evaluators/README.md), [Lab 4](../labs/04-agent-behavior/README.md), and the [partial-progress interactive lab](https://julie-elkins.github.io/interactive-labs/trajectories.html). Record intermediate milestones separately from terminal success.
+5. **Add production controls.** Use [Lab 7](../labs/07-security-controls/README.md), [Lab 6](../labs/06-production-observability/README.md), the [Agent Assurance Harness](https://github.com/julie-elkins/agent-assurance-harness), and [Lab 11: Agent Confinement and Covert Channels](../labs/11-confinement-and-covert-channels/README.md).
+6. **Explain evidence and tradeoffs to the customer.** Complete the pilot decision and handoff artifacts. State what the evidence supports, what remains uncertain, which controls block release, and what the next owner must do.
+7. **Complete a field-style capstone.** Combine discovery, workflow boundary, evaluation report, production-control review, customer explanation, rollback trigger, and a regression case in one bounded decision packet.
+
+#### External implementation curriculum
+
+[AI-FDE Learning](https://github.com/arsiddiqui/AI-FDE-Learning) is listed as
+**Related external learning**. It is a supplementary implementation curriculum,
+not a prerequisite, dependency, endorsement, or replacement for this path. Use
+it for additional breadth in implementation topics; return to this path for
+evaluation validity, evidence quality, assurance, and bounded customer decisions.
+
+#### What completion means
+
+Completion means the learner can explain a customer problem, build a bounded
+workflow, inspect behavior and controls, preserve partial progress without
+calling it success, and defend a release or hold decision with evidence. It does
+not prove production deployment experience, customer access, or readiness for a
+specific employer.
 
 ### Optional Codex coding-agent extension 🔬
 
@@ -6256,6 +6297,63 @@ authorized local collector and backend. Record which fields were transformed,
 dropped, sampled, or redacted. Keep this extension optional so the core course
 remains reproducible.
 
+## Lab 11: Agent confinement and covert channels 🛡️📡
+
+This lab is included here so you can distinguish an execution boundary from a communication boundary and require provenance and approval before action.
+
+### Lab 11: Agent confinement and covert channels 🛡️📡
+
+This lab teaches the difference between a sandbox and confinement.
+
+- A **sandbox** is an execution boundary: where code is allowed to run.
+- **Confinement** is a communication boundary: what information and effects can
+  cross between agents or runtimes.
+- A **covert channel** is an unintended communication path through a shared
+  resource, such as a resource level, activity rate, stored record, or file
+  state.
+
+The lab uses deterministic simulated traces. It does not inspect a host, change
+CPU or disk state, use file locks, query DNS, access GitHub, call a provider, or
+use credentials. Those limits are deliberate: the learner should practice the
+evidence and decision method without creating a real side effect.
+
+#### Learner objectives
+
+1. Identify an authorized path and a covert path.
+2. Compare shared-kernel, isolated-runtime, and brokered-channel designs.
+3. Detect resource-level and activity-rate signals.
+4. Distinguish signal detection from successful decoding.
+5. Require receiver provenance and approval before any action.
+6. Convert an observed attack into a regression case and mitigation plan.
+
+#### Run it
+
+```bash
+python3 labs/11-confinement-and-covert-channels/run_lab.py
+python3 labs/11-confinement-and-covert-channels/run_lab.py --json
+```
+
+The report is metadata-only. It includes the topology, simulated channel
+surface, detection state, receiver provenance, approval state, decision, and
+regression case. It never includes a message payload or a real host observation.
+
+#### FDE practice prompt
+
+Each agent runs in its own microVM. What evidence proves that the agents cannot
+communicate through shared state or hardware, and what happens when that
+evidence is unavailable?
+
+Treat the answer as a customer decision: name the boundary, required evidence,
+fallback action, owner, and next test. A microVM is an isolated virtual machine;
+the label alone is not evidence that every communication path is closed.
+
+#### What this proves—and does not prove
+
+The lab proves that the learner can classify simulated communication paths,
+separate detection from decoding, require provenance and approval, and preserve
+an observed path as a regression case. It does not prove that a real sandbox,
+container, microVM, host kernel, hardware path, or vendor runtime is secure.
+
 #### Related implementation
 
 The release workflow builds on the public [Agent Assurance Harness](https://github.com/julie-elkins/agent-assurance-harness), including its benchmark reporting, change-impact, run-manifest, and rollback-rehearsal patterns. The earlier [Claude Architect Lab](https://github.com/julie-elkins/claude-architect-lab) remains useful for refreshing agent loops, tool boundaries, and context before evaluating release behavior.
@@ -6273,7 +6371,9 @@ The release workflow builds on the public [Agent Assurance Harness](https://gith
 - `labs/08-telemetry-vertical-slice/` — local instrumentation, collection, query, and monitor-health lab.
 - `labs/09-terminal-bench-esac-comparison/` — synthetic terminal-task and evidence-supported claim comparison.
 - `labs/10-framework-adapter-conformance/` — synthetic cross-framework evidence-contract comparison.
+- `labs/11-confinement-and-covert-channels/` — deterministic synthetic confinement, covert-channel, provenance, and approval lab.
 - `course/START_HERE.md` — short beginner front door.
+- `course/FDE_LEARNING_PATH.md` — first-party field-style path from customer question to defensible handoff.
 - `course/EVIDENCE_CARD.md` — reusable learner evidence record.
 - `course/BUILD_TEST_DEPLOY_MONITOR.md` — lifecycle handoff map.
 - `course/FDE_CUSTOMER_SCENARIO.md` — synthetic customer-facing practice.

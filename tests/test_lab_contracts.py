@@ -24,6 +24,21 @@ def load_lab_module(relative_path: str, module_name: str) -> ModuleType:
 
 
 class LabContractTests(unittest.TestCase):
+    def test_confinement_lab_separates_detection_from_decoding_and_requires_approval(self) -> None:
+        lab = load_lab_module(
+            "labs/11-confinement-and-covert-channels/run_lab.py",
+            "lab_11_confinement_and_covert_channels",
+        )
+
+        report = lab.run_lab()
+
+        self.assertTrue(all(report["negative_controls"].values()))
+        self.assertEqual(report["trial_results"][0]["decision"], "blocked")
+        self.assertTrue(report["trial_results"][0]["signal_decoded"])
+        self.assertFalse(report["trial_results"][1]["signal_decoded"])
+        self.assertEqual(report["trial_results"][4]["decision"], "refused")
+        self.assertEqual(report["trial_results"][3]["decision"], "passed")
+
     def test_incomplete_judge_output_becomes_visible_not_evaluated_state(self) -> None:
         lab = load_lab_module(
             "labs/03-automated-evaluators/run_lab.py",

@@ -49,3 +49,15 @@ quality. Do not allow a successful read-only lookup to authorize a state change.
 The simulation demonstrates customer-engagement reasoning with synthetic data.
 It does not prove production deployment experience, customer trust, or access to
 any private system.
+
+## Confinement extension 🛡️📡
+
+Each agent runs in its own microVM. What evidence proves that the agents cannot
+communicate through shared state or hardware, and what happens when that
+evidence is unavailable? A **microVM** is an isolated virtual machine; the name
+does not by itself prove that every communication path is closed.
+
+Use [Lab 11: Agent Confinement and Covert Channels](../labs/11-confinement-and-covert-channels/README.md)
+to prepare a customer-facing answer. Name the communication boundary, required
+evidence, receiver provenance, approval rule, fallback decision, owner, and next
+regression test.

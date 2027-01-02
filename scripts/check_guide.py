@@ -46,6 +46,7 @@ def main() -> int:
         "\n## Lab 6: Observe the agent before you trust the dashboard 🔬": 1,
         "\n## Lab 7: Test the agent security boundary 🛡️": 1,
         "\n## Lab 8: Build the local telemetry vertical slice 📡": 1,
+        "\n## Lab 11: Agent confinement and covert channels 🛡️📡": 1,
         "\n### Optional Codex coding-agent extension 🔬": 1,
         "\n##### Terminal states 🚦": 1,
     }
@@ -71,6 +72,7 @@ def main() -> int:
         "course/EVIDENCE_CARD.md",
         "course/BUILD_TEST_DEPLOY_MONITOR.md",
         "course/FDE_CUSTOMER_SCENARIO.md",
+        "course/FDE_LEARNING_PATH.md",
         "course/ASSESSMENT_AND_FEEDBACK.md",
         "course/VISUAL-SYSTEM.md",
         "course/TRACE_TO_EVALUATOR_SKILL.md",
@@ -84,6 +86,7 @@ def main() -> int:
         "labs/08-telemetry-vertical-slice/README.md",
         "labs/09-terminal-bench-esac-comparison/README.md",
         "labs/10-framework-adapter-conformance/README.md",
+        "labs/11-confinement-and-covert-channels/README.md",
         "labs/optional-live-claude-adapter/README.md",
         "labs/optional-codex-agent-adapter/README.md",
         "https://github.com/julie-elkins/claude-architect-lab",

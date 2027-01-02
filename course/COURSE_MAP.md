@@ -234,6 +234,11 @@ Use the [FDE Customer Simulation](FDE_CUSTOMER_SCENARIO.md) after the release
 capstone. It turns the evaluation into a customer-facing discovery, pilot,
 decision, and handoff exercise using synthetic data.
 
+Use the [FDE Learning Path](FDE_LEARNING_PATH.md) to connect the existing course,
+labs, harness, customer simulation, and portfolio into seven stages from
+customer question to defensible handoff. The external [AI-FDE Learning](https://github.com/arsiddiqui/AI-FDE-Learning)
+repository remains supplementary rather than becoming a course dependency.
+
 ## Production pattern
 
 Every lesson will have:

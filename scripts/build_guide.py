@@ -13,6 +13,7 @@ OUTPUT = ROOT / "GUIDE.md"
 OPTIONAL_CODEX_TRACK = ROOT / "course" / "OPTIONAL_CODEX_TRACK.md"
 TRACE_TO_EVALUATOR_SKILL = ROOT / "course" / "TRACE_TO_EVALUATOR_SKILL.md"
 MEMORY_CONSOLIDATION_EVALUATION = ROOT / "course" / "MEMORY_CONSOLIDATION_EVALUATION.md"
+FDE_LEARNING_PATH = ROOT / "course" / "FDE_LEARNING_PATH.md"
 
 MODULES = [
     {
@@ -523,11 +524,13 @@ def build() -> str:
         "This course is a build-along path for learning how to evaluate and observe LLM applications and agents, using Claude as a running provider example and Codex as an optional coding-agent evaluation boundary. You will follow the agent development lifecycle—define, build, test, release, deploy, monitor, and learn—while connecting a declared decision to representative cases, evidence, evaluator layers, telemetry, security controls, monitoring, and a bounded release action.",
         "",
         "If you are new to evaluation work, start with [Start Here: AI Evaluation Engineer](course/START_HERE.md). It is a 60–90 minute front door that produces an evidence card. If you want the full reading path, continue with the [fundamentals](FUNDAMENTALS.md) below and run [Lab 1](labs/01-semantic-outcomes/README.md) before continuing.",
+        "For customer-facing practice, use the [FDE Learning Path](course/FDE_LEARNING_PATH.md). It connects the existing course, labs, harness, customer simulation, and portfolio into seven stages from customer question to defensible handoff.",
         "",
         "### Companion repositories",
         "",
         "- [Claude Architect Lab](https://github.com/julie-elkins/claude-architect-lab) — prerequisite patterns for agent loops, tools, configuration, prompting, context, and reliability.",
         "- [Agent Assurance Harness](https://github.com/julie-elkins/agent-assurance-harness) — the public offline harness used by this course to demonstrate evidence contracts, evaluator controls, and release-boundary checks.",
+        "- [AI-FDE Learning](https://github.com/arsiddiqui/AI-FDE-Learning) — related external learning for implementation breadth; supplementary only, not a course dependency or endorsement.",
         "",
         "### Learning path",
         "",
@@ -595,6 +598,7 @@ def build() -> str:
         "- [Lab 8: Build the local telemetry vertical slice](labs/08-telemetry-vertical-slice/README.md)",
         "- [Lab 9: Compare terminal-task success with evidence-supported claims](labs/09-terminal-bench-esac-comparison/README.md)",
         "- [Lab 10: Compare framework-shaped evidence without changing the contract](labs/10-framework-adapter-conformance/README.md)",
+        "- [Lab 11: Compare confinement and covert-channel evidence](labs/11-confinement-and-covert-channels/README.md)",
         "- [Optional Lab: AI Evidence Discovery & Validation](labs/optional-ai-evidence-discovery/README.md)",
         "",
         "### Optional AI Evidence Discovery & Validation lab",
@@ -607,7 +611,13 @@ def build() -> str:
         "",
         "### Learner artifacts",
         "",
-        "Use the [Evidence Card](course/EVIDENCE_CARD.md) to record a bounded result, the [Build, Test, Deploy, Monitor](course/BUILD_TEST_DEPLOY_MONITOR.md) map to connect the lifecycle stages, and the [FDE Customer Simulation](course/FDE_CUSTOMER_SCENARIO.md) to practise discovery, pilot, decision, and handoff with synthetic data.",
+        "Use the [Evidence Card](course/EVIDENCE_CARD.md) to record a bounded result, the [Build, Test, Deploy, Monitor](course/BUILD_TEST_DEPLOY_MONITOR.md) map to connect the lifecycle stages, the [FDE Learning Path](course/FDE_LEARNING_PATH.md) to connect the existing assets, and the [FDE Customer Simulation](course/FDE_CUSTOMER_SCENARIO.md) to practise discovery, pilot, decision, and handoff with synthetic data.",
+        "",
+        "### Related external learning",
+        "",
+        "[AI-FDE Learning](https://github.com/arsiddiqui/AI-FDE-Learning) is a supplementary implementation curriculum. It is not required to complete this course and does not replace the course's evaluation, evidence, assurance, or bounded-decision path.",
+        "",
+        render_lab(FDE_LEARNING_PATH),
         "",
         render_lab(OPTIONAL_CODEX_TRACK),
         "",
@@ -746,6 +756,16 @@ def build() -> str:
             )
             parts.extend(
                 [
+                    "## Lab 11: Agent confinement and covert channels 🛡️📡",
+                    "",
+                    "This lab is included here so you can distinguish an execution boundary from a communication boundary and require provenance and approval before action.",
+                    "",
+                    render_lab(ROOT / "labs" / "11-confinement-and-covert-channels" / "README.md"),
+                    "",
+                ]
+            )
+            parts.extend(
+                [
                     "#### Related implementation",
                     "",
                     "The release workflow builds on the public [Agent Assurance Harness](https://github.com/julie-elkins/agent-assurance-harness), including its benchmark reporting, change-impact, run-manifest, and rollback-rehearsal patterns. The earlier [Claude Architect Lab](https://github.com/julie-elkins/claude-architect-lab) remains useful for refreshing agent loops, tool boundaries, and context before evaluating release behavior.",
@@ -768,7 +788,9 @@ def build() -> str:
             "- `labs/08-telemetry-vertical-slice/` — local instrumentation, collection, query, and monitor-health lab.",
             "- `labs/09-terminal-bench-esac-comparison/` — synthetic terminal-task and evidence-supported claim comparison.",
             "- `labs/10-framework-adapter-conformance/` — synthetic cross-framework evidence-contract comparison.",
+            "- `labs/11-confinement-and-covert-channels/` — deterministic synthetic confinement, covert-channel, provenance, and approval lab.",
             "- `course/START_HERE.md` — short beginner front door.",
+            "- `course/FDE_LEARNING_PATH.md` — first-party field-style path from customer question to defensible handoff.",
             "- `course/EVIDENCE_CARD.md` — reusable learner evidence record.",
             "- `course/BUILD_TEST_DEPLOY_MONITOR.md` — lifecycle handoff map.",
             "- `course/FDE_CUSTOMER_SCENARIO.md` — synthetic customer-facing practice.",

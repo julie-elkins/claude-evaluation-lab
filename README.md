@@ -195,6 +195,10 @@ For customer-facing practice, use the [FDE Customer
 Simulation](course/FDE_CUSTOMER_SCENARIO.md). FDE means forward-deployed
 engineer, a role that adapts a technical system to a customer's environment and
 helps move it safely toward operation.
+For the complete field-style sequence, use the [FDE Learning Path](course/FDE_LEARNING_PATH.md).
+The external [AI-FDE Learning](https://github.com/arsiddiqui/AI-FDE-Learning)
+repository is supplementary implementation learning, not a course dependency or
+endorsement.
 
 ## Course visual legend
 
@@ -240,6 +244,9 @@ forward` handoff so the result connects to the next decision.
    compare a terminal-task pass with evidence-supported claim support.
 10. [Framework adapter conformance](labs/10-framework-adapter-conformance/README.md) —
     compare framework-shaped records without changing the evidence contract.
+11. [Agent confinement and covert channels](labs/11-confinement-and-covert-channels/README.md) —
+    compare simulated communication boundaries, receiver provenance, and approval
+    before action.
 
 Optional:
 
@@ -307,7 +314,7 @@ GUIDE.md      generated learner guide for the full course
 FUNDAMENTALS.md prerequisite concepts and readiness check
 GLOSSARY.md   course vocabulary
 course/       lesson source, map, and reusable templates
-labs/         eight runnable learner labs plus optional provider extensions
+labs/         eleven runnable learner labs plus optional provider extensions
 slides/       slide outlines and recording guidance
 scripts/      course validation and setup helpers
 tests/        standard-library contract tests for the course labs
@@ -318,7 +325,7 @@ tests/        standard-library contract tests for the course labs
 Available now:
 
 - the complete 48-lesson learner guide and recording scripts;
-- ten offline, deterministic labs covering Modules 1–11;
+- eleven offline, deterministic labs covering Modules 1–11;
 - the source coverage matrix, fundamentals, glossary, and cream visual system;
 - validation scripts for the generated guide; and
 - a CI contract that rebuilds the guide, runs the contract tests, and runs all
